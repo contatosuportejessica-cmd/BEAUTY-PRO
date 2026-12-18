@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="rose">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>BeautyStudio Pro Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#b76e79; --primary-dark:#8e4a56; --primary-soft:#f7e8ea;
+  --accent:#c19a4b; --accent-soft:#f5ecd9;
+  --bg:#faf6f1; --surface:#ffffff; --surface-2:#fdf9f5;
+  --ink:#2c2025; --muted:#8a767d; --line:#eee0dd;
+  --side:#26141c; --side-2:#331b26; --side-ink:#e9d8dc; --side-muted:#a98b93;
+  --ok:#4d8a5a; --ok-soft:#e7f2e9; --warn:#b07d2b; --warn-soft:#faf0da;
+  --bad:#b0483e; --bad-soft:#f9e8e5; --info:#5b7fa6; --info-soft:#e8eff6;
+  --shadow:0 10px 30px rgba(90,50,60,.08); --shadow-lg:0 24px 60px rgba(60,30,40,.18);
+  --r:18px; --r-sm:12px;
+}
+html[data-theme="champagne"]{--primary:#a9824f;--primary-dark:#84643a;--primary-soft:#f4ecdd;--accent:#b76e79;--accent-soft:#f7e8ea;--bg:#faf7f0;--line:#ece2d2;--side:#241a10;--side-2:#322412;--side-ink:#eadfc9;--side-muted:#ab987a}
+html[data-theme="lavanda"]{--primary:#8b74b8;--primary-dark:#6d579c;--primary-soft:#efeaf8;--accent:#c19a4b;--bg:#f8f6fb;--line:#e6def2;--side:#1e1830;--side-2:#2a2142;--side-ink:#ddd4f0;--side-muted:#9a8cbd}
+html[data-theme="menta"]{--primary:#5d9a86;--primary-dark:#437a67;--primary-soft:#e6f2ec;--accent:#c19a4b;--bg:#f5f9f6;--line:#dcebe2;--side:#12241e;--side-2:#1a332a;--side-ink:#cfe6da;--side-muted:#84a894}
+html[data-theme="serenity"]{--primary:#6b8cae;--primary-dark:#4f6f8f;--primary-soft:#e8eff6;--accent:#c19a4b;--bg:#f5f8fb;--line:#dde7f0;--side:#14202e;--side-2:#1d2f42;--side-ink:#cfdeec;--side-muted:#8499ad}
+html[data-theme="pessego"]{--primary:#cf8358;--primary-dark:#ad653d;--primary-soft:#faece1;--accent:#a9824f;--bg:#fbf6f1;--line:#f0e0d2;--side:#2a1810;--side-2:#3a2115;--side-ink:#f0dcc9;--side-muted:#b08f74}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+a{color:var(--primary-dark)}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.sm{width:16px;height:16px}
+.hidden{display:none!important}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- AUTH ---------- */
+.auth-wrap{min-height:100dvh;display:grid;grid-template-columns:1.05fr 1fr}
+.auth-brand{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 15% 0%,#4a2436 0%,var(--side) 55%,#170a10 100%);color:#f3e4e0;display:flex;flex-direction:column;justify-content:center;padding:56px clamp(28px,5vw,72px)}
+.auth-brand::before,.auth-brand::after{content:"";position:absolute;border:1px solid rgba(193,154,75,.35);border-radius:50%}
+.auth-brand::before{width:560px;height:560px;right:-220px;top:-220px}
+.auth-brand::after{width:380px;height:380px;right:-120px;top:-120px;border-color:rgba(183,110,121,.4)}
+.auth-brand .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(183,110,121,.35),transparent 65%);left:-140px;bottom:-160px}
+.brand-mark{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.brand-seal{width:54px;height:54px;border-radius:50%;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);background:rgba(193,154,75,.08)}
+.brand-seal svg{width:26px;height:26px}
+.brand-name{font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;letter-spacing:.02em;color:#fdf6ec}
+.brand-name em{color:var(--accent);font-style:italic}
+.brand-sub{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--side-muted);margin-top:2px}
+.auth-brand h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.12;margin:44px 0 16px;position:relative;z-index:1;color:#fdf6ec;font-weight:500}
+.auth-brand h1 em{color:#e5b8c0;font-style:italic}
+.auth-brand p.lead{color:#d8bfc4;font-size:1.06rem;font-weight:300;max-width:46ch;position:relative;z-index:1;margin:0}
+.auth-feats{margin-top:38px;display:grid;gap:14px;position:relative;z-index:1}
+.auth-feats div{display:flex;gap:12px;align-items:center;color:#e9d8dc;font-weight:300}
+.auth-feats .dot{width:34px;height:34px;border-radius:50%;border:1px solid rgba(193,154,75,.5);display:grid;place-items:center;color:var(--accent);flex:none}
+.auth-feats .dot svg{width:16px;height:16px}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:36px 20px;background:linear-gradient(160deg,var(--surface-2),var(--bg))}
+.auth-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);padding:38px 34px 30px}
+.auth-card h2{font-size:1.85rem;font-weight:600}
+.auth-card .sub{color:var(--muted);margin:6px 0 24px;font-weight:300}
+.gold-rule{width:56px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin:14px 0 0;border-radius:2px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);outline:none;transition:border-color .15s,box-shadow .15s;min-height:48px}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);background:#fff}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:52px}
+.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:10px}
+.eye-btn:hover{color:var(--primary-dark);background:var(--primary-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:500;min-height:48px;transition:transform .12s,box-shadow .12s,background .12s;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 10px 24px rgba(140,70,85,.28);width:100%}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(140,70,85,.36)}
+.btn-gold{background:linear-gradient(135deg,#d3af63,var(--accent));color:#2c2010;box-shadow:0 10px 24px rgba(170,135,60,.3)}
+.btn-ghost{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-soft{background:var(--primary-soft);color:var(--primary-dark)}
+.btn-danger{background:var(--bad-soft);color:var(--bad)}
+.btn-sm{padding:8px 16px;min-height:38px;font-size:.92rem}
+.btn-auto{width:auto}
+.auth-switch{text-align:center;margin-top:20px;color:var(--muted);font-weight:300}
+.link-btn{background:none;border:none;color:var(--primary-dark);font-weight:600;font-size:1rem;padding:6px 4px;min-height:36px}
+.forgot-row{text-align:right;margin:-6px 0 16px}
+.alert{border-radius:var(--r-sm);padding:14px 16px;margin-bottom:18px;font-size:.96rem;display:flex;gap:11px;align-items:flex-start}
+.alert svg{margin-top:2px}
+.alert .link-btn{min-height:36px;padding:6px 2px}
+.alert-error{background:var(--bad-soft);color:#7c2d26;border:1px solid #eec9c3}
+.alert-ok{background:var(--ok-soft);color:#2f5c3a;border:1px solid #c8e2cd}
+.alert-warn{background:var(--warn-soft);color:#75551a;border:1px solid #ecd9ac}
+.big-error{background:var(--bad);color:#fff;border-radius:var(--r);padding:20px 22px;margin:0 0 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow-lg)}
+.big-error h3{color:#fff;font-family:'Jost',sans-serif;font-size:1.12rem;margin-bottom:4px}
+.big-error p{margin:0;font-weight:300}
+
+/* ---------- APP SHELL ---------- */
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:100dvh}
+.sidebar{background:linear-gradient(180deg,var(--side-2),var(--side) 40%);color:var(--side-ink);padding:26px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh;overflow-y:auto}
+.sidebar .brand-mark{padding:2px 8px 20px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+.sidebar .brand-seal{width:44px;height:44px}
+.sidebar .brand-name{font-size:1.12rem}
+.nav-label{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--side-muted);padding:14px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:none;color:var(--side-ink);padding:11px 12px;border-radius:12px;font-size:1rem;font-weight:300;min-height:44px;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.06)}
+.nav-item.active{background:linear-gradient(90deg,rgba(193,154,75,.22),rgba(183,110,121,.14));color:#fdf3e3;font-weight:500}
+.nav-item.active::before{content:"";position:absolute;left:-18px;top:20%;height:60%;width:3px;border-radius:3px;background:var(--accent)}
+.nav-badge{margin-left:auto;background:var(--bad);color:#fff;font-size:.72rem;font-weight:600;border-radius:999px;padding:1px 8px}
+.side-foot{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.side-user{display:flex;align-items:center;gap:11px;padding:6px 8px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.05rem;flex:none}
+.side-user .nm{color:#fdf6ec;font-weight:500;line-height:1.2}
+.side-user .em{font-size:.8rem;color:var(--side-muted);word-break:break-all}
+.main{min-width:0;padding:26px clamp(16px,3vw,38px) 110px;max-width:1280px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.topbar h1{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600}
+.topbar .sub{color:var(--muted);font-weight:300;margin-top:2px}
+.topbar .spacer{flex:1}
+.demo-banner{background:linear-gradient(120deg,var(--side-2),var(--side));color:#f3e4e0;border-radius:var(--r);padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px;border:1px solid rgba(193,154,75,.4)}
+.demo-banner .t{font-family:'Playfair Display',serif;font-size:1.08rem;color:#fdf6ec}
+.demo-banner p{margin:2px 0 0;color:#cdb2b8;font-weight:300;font-size:.94rem}
+
+/* ---------- CARDS / LISTS ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.kpi .lb{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kpi .vl{font-family:'Playfair Display',serif;font-size:1.85rem;margin:8px 0 2px;font-weight:600}
+.kpi .hint{font-size:.88rem;color:var(--muted);font-weight:300}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.panel-head h2{font-size:1.3rem}
+.panel-head .sub{color:var(--muted);font-weight:300;font-size:.92rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-box input{width:100%;padding:12px 15px 12px 44px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);outline:none;min-height:48px}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:.92rem;min-height:38px;color:var(--muted)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:500}
+.seg{display:inline-flex;background:var(--primary-soft);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:none;background:transparent;padding:8px 18px;border-radius:999px;font-size:.94rem;color:var(--primary-dark);min-height:38px}
+.seg button.active{background:var(--surface);font-weight:600;box-shadow:0 2px 8px rgba(90,50,60,.15)}
+.rows{display:grid;gap:12px}
+.row-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 14px rgba(90,50,60,.05);flex-wrap:wrap}
+.row-card .grow{flex:1;min-width:180px}
+.row-card .title{font-weight:600;font-size:1.04rem}
+.row-card .meta{color:var(--muted);font-weight:300;font-size:.92rem;margin-top:2px}
+.row-card .meta b{color:var(--ink);font-weight:500}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted);flex:none}
+.icon-btn:hover{color:var(--primary-dark);border-color:var(--primary)}
+.icon-btn.danger:hover{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.icon-btn.wa{color:#2e7d4f;border-color:#c8e2cd;background:var(--ok-soft)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:500;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-pendente{background:var(--warn-soft);color:var(--warn)}
+.b-confirmado{background:var(--info-soft);color:var(--info)}
+.b-concluido,.b-paga{background:var(--ok-soft);color:var(--ok)}
+.b-cancelado{background:var(--bad-soft);color:var(--bad)}
+.b-critico{background:var(--bad-soft);color:var(--bad)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-cat{background:var(--accent-soft);color:#8a6d2f}
+.b-cat::before{display:none}
+.empty{text-align:center;padding:48px 20px;color:var(--muted);font-weight:300}
+.empty .serif{font-size:1.4rem;color:var(--ink);margin-bottom:6px}
+.empty svg{width:44px;height:44px;color:var(--primary);opacity:.55;margin-bottom:12px}
+.stat-inline{display:flex;gap:18px;flex-wrap:wrap}
+.stat-inline div{text-align:right}
+.stat-inline .v{font-weight:600}
+.stat-inline .l{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.kcol{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:180px}
+.kcol.drag-over{outline:2px dashed var(--primary);outline-offset:-6px}
+.kcol-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:2px 4px}
+.kcol-head h3{font-size:1.05rem}
+.kcol-head .count{margin-left:auto;background:var(--primary-soft);color:var(--primary-dark);border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:600}
+.kcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 4px 12px rgba(90,50,60,.06)}
+.kcard .title{font-weight:600}
+.kcard .meta{color:var(--muted);font-size:.88rem;font-weight:300;margin-top:2px}
+.kcard .foot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.kcard select{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.86rem;background:var(--surface-2);min-height:36px}
+
+/* chart */
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;min-width:0}
+.bar{width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--primary),var(--primary-dark));min-height:4px;position:relative}
+.bar.today{background:linear-gradient(180deg,#d3af63,var(--accent))}
+.bar-col .bl{font-size:.76rem;color:var(--muted);text-transform:capitalize}
+.bar-col .bv{font-size:.74rem;color:var(--muted);white-space:nowrap}
+.hbar-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.hbar-row:last-child{border-bottom:none}
+.hbar{height:10px;border-radius:99px;background:var(--primary-soft);overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(38,20,28,.55);backdrop-filter:blur(3px);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal{background:var(--surface);width:100%;max-width:620px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:28px 26px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:rise .22s ease}
+@keyframes rise{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:720px){.modal-back{align-items:center;padding:22px}.modal{border-radius:26px}}
+.modal-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+.modal-head h2{font-size:1.55rem}
+.modal-head .sub{color:var(--muted);font-weight:300}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.modal-actions .btn{flex:1}
+.confirm-ic{width:58px;height:58px;border-radius:50%;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;margin-bottom:16px}
+.confirm-ic svg{width:27px;height:27px}
+
+/* toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--side);color:#fdf6ec;padding:14px 22px;border-radius:18px;box-shadow:var(--shadow-lg);z-index:90;display:flex;gap:10px;align-items:center;max-width:min(92vw,480px);text-align:left;font-weight:300;animation:rise .2s ease}
+.toast svg{color:var(--accent)}
+
+/* bottom nav + drawer */
+.bottom-nav{display:none}
+.drawer-back{display:none}
+.theme-swatches{display:flex;gap:12px;flex-wrap:wrap}
+.swatch{width:64px;text-align:center;background:none;border:none;padding:4px;min-height:44px}
+.swatch .ball{width:44px;height:44px;border-radius:50%;margin:0 auto 5px;border:3px solid transparent;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.swatch.active .ball{border-color:var(--accent);transform:scale(1.08)}
+.swatch span{font-size:.78rem;color:var(--muted)}
+.help-item{padding:16px 0;border-bottom:1px dashed var(--line)}
+.help-item:last-child{border-bottom:none}
+.help-item h3{font-size:1.12rem;margin-bottom:5px}
+.help-item p{margin:0;color:var(--muted);font-weight:300}
+.receipt{background:var(--surface-2);border:1.5px dashed var(--accent);border-radius:var(--r);padding:26px}
+.receipt .r-head{text-align:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.receipt .r-line{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.receipt .r-line:last-of-type{border-bottom:none}
+.receipt .r-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:var(--primary-soft);border-radius:var(--r-sm);padding:14px 16px}
+.receipt .r-total .v{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--primary-dark)}
+#printArea{display:none}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important;padding:24px;color:#000}
+  #printArea .receipt{border-color:#999;background:#fff}
+}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.kanban{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-brand{padding:34px 24px 30px}
+  .auth-brand h1{margin:26px 0 10px;font-size:2rem}
+  .auth-feats{display:none}
+  .auth-panel{padding:22px 14px 40px;align-items:flex-start}
+  .auth-card{padding:30px 22px 24px}
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{padding:20px 14px 130px}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:linear-gradient(180deg,var(--side-2),var(--side));padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -8px 30px rgba(38,20,28,.3)}
+  .bottom-nav button{flex:1;background:none;border:none;color:var(--side-muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;padding:7px 2px;border-radius:12px;min-height:52px;position:relative}
+  .bottom-nav button.active{color:#f3d9a4}
+  .bottom-nav .nav-badge{position:absolute;top:2px;right:calc(50% - 22px);margin:0}
+  .drawer-back{display:flex;position:fixed;inset:0;background:rgba(38,20,28,.55);z-index:55;align-items:flex-end}
+  .drawer{background:var(--surface);width:100%;border-radius:26px 26px 0 0;padding:24px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:88dvh;overflow-y:auto;animation:rise .22s ease}
+  .drawer .nav-item{color:var(--ink)}
+  .drawer .nav-item.active{background:var(--primary-soft);color:var(--primary-dark)}
+  .drawer .nav-item.active::before{display:none}
+  .kanban{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .kpi .vl{font-size:1.45rem}
+  .stat-inline div{text-align:left}
+  .hbar-row{grid-template-columns:minmax(90px,1fr) 1.4fr auto}
+}
+@media(max-width:430px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:15px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="printArea"></div>
+<script>
+"use strict";
+/* ================= BeautyStudio Pro Premium =================
+   Sistema completo para salões e studios de beleza.
+   Dados salvos no navegador (localStorage), por conta. */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function money(v){return (Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function num(v){var n=parseFloat(String(v==null?"":v).replace(/\./g,"").replace(",","."));return isNaN(n)?0:n}
+function todayStr(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.toISOString().slice(0,10)}
+function fmtDate(s){if(!s)return"—";var p=s.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s}
+function fmtDateShort(s){if(!s)return"—";var p=s.split("-");var m=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];return p.length===3?parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]:s}
+function digits(s){return String(s||"").replace(/\D/g,"")}
+function waLink(phone,msg){var d=digits(phone);if(!d)return"#";if(d.length<=11)d="55"+d;return "https://wa.me/"+d+(msg?"?text="+encodeURIComponent(msg):"")}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return "h"+h.toString(36)}
+function norm(s){return String(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+
+var ICONS={
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.5 14.8c2 .7 3.5 2.5 3.5 5.2"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/>',
+briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2M3 13h18"/>',
+package:'<path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+wallet:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M4 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/>',
+receipt:'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/>',
+settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+eyeOff:'<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.3 3.9M6 8.5A16.6 16.6 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+msg:'<path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1.2c-.3 1.7-1.6 2.8-3.3 2.8C9.6 17.6 6.4 14.4 6 9.3 6 7.6 7.1 6.3 8.8 6L10 9z" stroke-width="1.3"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+pencil:'<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+check:'<path d="m4.5 12.5 5 5 10-11"/>',
+alert:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>',
+trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+download:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+upload:'<path d="M12 15V4M7 8l5-5 5 5M4 20h16"/>',
+printer:'<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/>',
+sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+logout:'<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/>',
+heart:'<path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 5.9-8.5 10.9-8.5 10.9z"/>',
+cake:'<path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 9V5.5"/><path d="M12 3c.9.8.9 1.7 0 2.5-.9-.8-.9-1.7 0-2.5z"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+shield:'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4.5"/>',
+star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'
+};
+function icon(n,cls){return '<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||"")+"</svg>"}
+
+var SECRET_QUESTIONS=[
+"Qual é o nome da sua mãe?",
+"Qual foi o nome do seu primeiro animal de estimação?",
+"Em que cidade você nasceu?",
+"Qual é o nome da sua melhor amiga de infância?",
+"Qual foi o nome da sua primeira escola?",
+"Qual é a sua comida favorita?",
+"Qual é o nome do seu pai?",
+"Em que ano você começou a trabalhar com beleza?",
+"Qual é a cor favorita do seu studio?",
+"Qual foi o nome da sua primeira cliente?"
+];
+var STATUS_LIST=["Pendente","Confirmado","Concluído","Cancelado"];
+var PAY_LIST=["Pix","Cartão de crédito","Cartão de débito","Dinheiro","Transferência","A receber"];
+var SERVICE_CATS=["Cabelo","Unhas","Sobrancelha e cílios","Estética facial","Estética corporal","Maquiagem","Depilação","Massagem","Outro"];
+var EXPENSE_CATS=["Aluguel","Produtos e insumos","Equipe e comissões","Energia e água","Internet e telefone","Marketing","Equipamentos","Impostos e taxas","Manutenção","Outro"];
+var STOCK_CATS=["Cabelo","Unhas","Estética","Descartáveis","Limpeza","Equipamentos","Outro"];
+var THEMES=[
+{id:"rose",name:"Rosé",c1:"#b76e79",c2:"#c19a4b"},
+{id:"champagne",name:"Champanhe",c1:"#a9824f",c2:"#b76e79"},
+{id:"lavanda",name:"Lavanda",c1:"#8b74b8",c2:"#c19a4b"},
+{id:"menta",name:"Menta",c1:"#5d9a86",c2:"#c19a4b"},
+{id:"serenity",name:"Serenity",c1:"#6b8cae",c2:"#c19a4b"},
+{id:"pessego",name:"Pêssego",c1:"#cf8358",c2:"#a9824f"}
+];
+
+/* ---------- armazenamento com fallback em memória ---------- */
+var memStore={};
+var store={
+  ok:true,
+  get:function(k){try{return localStorage.getItem(k)}catch(e){this.ok=false;return memStore[k]||null}},
+  set:function(k,v){try{localStorage.setItem(k,v);return true}catch(e){this.ok=false;memStore[k]=v;return false}},
+  del:function(k){try{localStorage.removeItem(k)}catch(e){}delete memStore[k]}
+};
+function loadJSON(k,fallback){var raw=store.get(k);if(!raw)return fallback;try{return JSON.parse(raw)}catch(e){return fallback}}
+function saveJSON(k,v){return store.set(k,JSON.stringify(v))}
+
+var users=loadJSON("bsp_users",[]);
+var currentUser=null;
+var DB=null;
+var view="painel";
+var agendaMode="lista";
+var filters={agendaQ:"",agendaStatus:"Todos",agendaWhen:"todos",clientesQ:"",servicosQ:"",servicosCat:"Todas",equipeQ:"",estoqueQ:"",estoqueCat:"Todas",despesasQ:"",despesasStatus:"Todas",recibosQ:"",relPeriodo:"30d"};
+var authMode="login";
+var recoverStep=1, recoverEmail="";
+
+function saveUsers(){saveJSON("bsp_users",users)}
+function dataKey(){return "bsp_data_"+norm(currentUser.email)}
+function saveDB(){if(!currentUser||!DB)return;var ok=saveJSON(dataKey(),DB);if(!ok)showStorageError()}
+function loadDB(){
+  DB=loadJSON(dataKey(),null);
+  if(!DB){DB=seedDemo();saveDB()}
+  if(!DB.settings)DB.settings=defaultSettings();
+  ["clients","services","team","appointments","stock","expenses"].forEach(function(k){if(!Array.isArray(DB[k]))DB[k]=[]});
+  applyTheme(DB.settings.theme||"rose");
+}
+function defaultSettings(){return{salon:"",owner:"",phone:"",email:"",address:"",doc:"",instagram:"",pix:"",receiptMsg:"Obrigada pela preferência! Volte sempre.",theme:"rose"}}
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);store.set("bsp_theme",t)}
+applyTheme(store.get("bsp_theme")||"rose");
+
+function toast(msg,ic){
+  $("#toastRoot").innerHTML='<div class="toast">'+icon(ic||"check")+"<span>"+esc(msg)+"</span></div>";
+  setTimeout(function(){$("#toastRoot").innerHTML=""},3400);
+}
+function showStorageError(){
+  var el=$("#storageError");
+  if(el)el.classList.remove("hidden");
+}
+function storageErrorHTML(){
+  return '<div id="storageError" class="big-error'+(store.ok?" hidden":"")+'">'+icon("alert")+
+  "<div><h3>Atenção: não foi possível salvar neste navegador</h3>"+
+  "<p>O navegador bloqueou o armazenamento local (isso acontece em janela anônima ou em algumas prévias incorporadas). Você pode usar o sistema agora, mas os dados somem ao fechar. Para guardar tudo de verdade, abra o sistema pelo link publicado ou pelo arquivo baixado, fora da janela anônima, e faça backup em Ajustes.</p></div></div>";
+}
+
+/* ================= DEMONSTRAÇÃO (datas relativas a hoje) ================= */
+function seedDemo(){
+  var clients=[
+    {id:"c1",name:"Mariana Costa",phone:"(11) 98765-4321",email:"mariana.costa@email.com",birth:"1992-03-14",notes:"Prefere horários pela manhã. Alergia a amônia."},
+    {id:"c2",name:"Juliana Ferreira",phone:"(11) 97654-3210",email:"ju.ferreira@email.com",birth:"1988-07-02",notes:"Cliente fiel do cronograma capilar."},
+    {id:"c3",name:"Camila Rodrigues",phone:"(21) 96543-2109",email:"camila.r@email.com",birth:"1995-11-23",notes:"Indicação da Mariana."},
+    {id:"c4",name:"Fernanda Almeida",phone:"(11) 95432-1098",email:"fer.almeida@email.com",birth:"1990-01-30",notes:""},
+    {id:"c5",name:"Beatriz Santos",phone:"(31) 94321-0987",email:"bia.santos@email.com",birth:"1998-05-17",notes:"Gosta de nail art delicada."},
+    {id:"c6",name:"Larissa Oliveira",phone:"(11) 93210-9876",email:"lari.oliveira@email.com",birth:"1993-09-08",notes:"Noiva — pacote de outubro."},
+    {id:"c7",name:"Patrícia Gomes",phone:"(41) 92109-8765",email:"paty.gomes@email.com",birth:"1985-12-05",notes:""},
+    {id:"c8",name:"Aline Martins",phone:"(11) 91098-7654",email:"aline.m@email.com",birth:"1996-06-21",notes:"Primeira visita pelo Instagram."}
+  ];
+  var services=[
+    {id:"s1",name:"Escova modelada",cat:"Cabelo",duration:60,price:90,cost:15,desc:"Lavagem, escova e finalização com protetor térmico."},
+    {id:"s2",name:"Coloração completa",cat:"Cabelo",duration:150,price:320,cost:110,desc:"Coloração com tratamento pós-química incluso."},
+    {id:"s3",name:"Mechas / balayage",cat:"Cabelo",duration:240,price:520,cost:180,desc:"Técnica personalizada com matização e reconstrução."},
+    {id:"s4",name:"Corte feminino",cat:"Cabelo",duration:50,price:110,cost:10,desc:"Corte com lavagem e escova de finalização."},
+    {id:"s5",name:"Manicure + pedicure",cat:"Unhas",duration:90,price:85,cost:12,desc:"Cutilagem, esmaltação e hidratação."},
+    {id:"s6",name:"Alongamento em gel",cat:"Unhas",duration:120,price:190,cost:45,desc:"Alongamento com esmaltação em gel inclusa."},
+    {id:"s7",name:"Design de sobrancelha",cat:"Sobrancelha e cílios",duration:40,price:60,cost:8,desc:"Design com linha e pinça, henna opcional."},
+    {id:"s8",name:"Limpeza de pele profunda",cat:"Estética facial",duration:80,price:180,cost:35,desc:"Extração, máscara calmante e fotoproteção."},
+    {id:"s9",name:"Maquiagem social",cat:"Maquiagem",duration:60,price:200,cost:30,desc:"Maquiagem completa com cílios postiços."}
+  ];
+  var team=[
+    {id:"t1",name:"Renata Lima",role:"Cabeleireira sênior",phone:"(11) 98888-1111",email:"renata@studio.com",commission:40},
+    {id:"t2",name:"Débora Souza",role:"Nail designer",phone:"(11) 97777-2222",email:"debora@studio.com",commission:35},
+    {id:"t3",name:"Carla Mendes",role:"Esteticista",phone:"(11) 96666-3333",email:"carla@studio.com",commission:30},
+    {id:"t4",name:"Vanessa Rocha",role:"Maquiadora e designer",phone:"(11) 95555-4444",email:"vanessa@studio.com",commission:35}
+  ];
+  function ap(id,c,s,t,off,time,status,pay,notes){
+    var sv=services.filter(function(x){return x.id===s})[0];
+    return{id:id,clientId:c,serviceId:s,teamId:t,date:todayStr(off),time:time,value:sv?sv.price:0,status:status,payment:pay||"Pix",notes:notes||""};
+  }
+  var appointments=[
+    ap("a1","c1","s3","t1",-12,"09:00","Concluído","Pix"),
+    ap("a2","c2","s1","t1",-11,"14:00","Concluído","Cartão de crédito"),
+    ap("a3","c5","s6","t2",-10,"10:30","Concluído","Pix"),
+    ap("a4","c3","s7","t4",-9,"16:00","Concluído","Dinheiro"),
+    ap("a5","c4","s8","t3",-8,"11:00","Concluído","Pix"),
+    ap("a6","c6","s9","t4",-7,"15:00","Concluído","Cartão de crédito","Teste de maquiagem da noiva."),
+    ap("a7","c7","s2","t1",-6,"09:30","Concluído","Pix"),
+    ap("a8","c8","s5","t2",-5,"13:00","Concluído","Pix"),
+    ap("a9","c1","s1","t1",-4,"10:00","Concluído","Cartão de débito"),
+    ap("a10","c2","s4","t1",-3,"17:00","Concluído","Pix"),
+    ap("a11","c5","s5","t2",-2,"09:00","Concluído","Dinheiro"),
+    ap("a12","c3","s8","t3",-1,"14:30","Concluído","Pix"),
+    ap("a13","c4","s1","t1",0,"09:00","Confirmado","Pix"),
+    ap("a14","c6","s7","t4",0,"11:30","Confirmado","Pix"),
+    ap("a15","c7","s5","t2",0,"15:00","Pendente","Pix","Confirmar pelo WhatsApp."),
+    ap("a16","c8","s3","t1",1,"10:00","Confirmado","Cartão de crédito"),
+    ap("a17","c2","s6","t2",1,"14:00","Pendente","Pix"),
+    ap("a18","c1","s8","t3",2,"16:30","Confirmado","Pix"),
+    ap("a19","c5","s9","t4",3,"18:00","Pendente","Pix","Formatura."),
+    ap("a20","c3","s2","t1",4,"09:00","Confirmado","Pix"),
+    ap("a21","c4","s5","t2",-6,"16:00","Cancelado","Pix","Cliente remarcou."),
+    ap("a22","c6","s3","t1",-3,"13:00","Concluído","Pix"),
+    ap("a23","c3","s2","t1",-2,"15:00","Concluído","Cartão de crédito"),
+    ap("a24","c7","s9","t4",-1,"18:00","Concluído","Pix"),
+    ap("a25","c4","s6","t2",-4,"15:30","Concluído","Pix"),
+    ap("a26","c8","s8","t3",-6,"10:00","Concluído","Pix"),
+    ap("a27","c5","s1","t1",-8,"16:00","Concluído","Cartão de débito"),
+    ap("a28","c2","s3","t1",-9,"09:00","Concluído","Pix")
+  ];
+  var stock=[
+    {id:"e1",name:"Máscara de reconstrução 500g",cat:"Cabelo",qty:6,unit:"un",min:3,cost:68,supplier:"Beleza Distribuidora"},
+    {id:"e2",name:"Pó descolorante 400g",cat:"Cabelo",qty:2,unit:"un",min:3,cost:54,supplier:"Beleza Distribuidora"},
+    {id:"e3",name:"Oxigenada 30 volumes 1L",cat:"Cabelo",qty:4,unit:"un",min:2,cost:32,supplier:"Cosméticos Sul"},
+    {id:"e4",name:"Gel construtor nude 15g",cat:"Unhas",qty:8,unit:"un",min:4,cost:42,supplier:"Nail Pro Store"},
+    {id:"e5",name:"Esmalte em gel (cores)",cat:"Unhas",qty:18,unit:"un",min:10,cost:24,supplier:"Nail Pro Store"},
+    {id:"e6",name:"Henna para sobrancelha",cat:"Estética",qty:1,unit:"un",min:2,cost:38,supplier:"Cosméticos Sul"},
+    {id:"e7",name:"Luvas descartáveis (cx 100)",cat:"Descartáveis",qty:3,unit:"cx",min:2,cost:29,supplier:"Atacadão da Beleza"},
+    {id:"e8",name:"Toalhas descartáveis (pct)",cat:"Descartáveis",qty:5,unit:"pct",min:3,cost:22,supplier:"Atacadão da Beleza"}
+  ];
+  var expenses=[
+    {id:"d1",desc:"Aluguel do studio",cat:"Aluguel",value:1200,date:todayStr(-9),status:"Paga",payment:"Transferência"},
+    {id:"d2",desc:"Compra de produtos capilares",cat:"Produtos e insumos",value:450,date:todayStr(-7),status:"Paga",payment:"Pix"},
+    {id:"d3",desc:"Conta de energia",cat:"Energia e água",value:240,date:todayStr(-5),status:"Paga",payment:"Pix"},
+    {id:"d4",desc:"Internet fibra",cat:"Internet e telefone",value:119.9,date:todayStr(-4),status:"Paga",payment:"Cartão de crédito"},
+    {id:"d5",desc:"Anúncios no Instagram",cat:"Marketing",value:200,date:todayStr(-3),status:"Paga",payment:"Cartão de crédito"},
+    {id:"d6",desc:"Material de unhas",cat:"Produtos e insumos",value:215,date:todayStr(2),status:"Pendente",payment:"Pix"},
+    {id:"d7",desc:"Manutenção do ar-condicionado",cat:"Manutenção",value:250,date:todayStr(5),status:"Pendente",payment:"Pix"},
+    {id:"d8",desc:"DAS MEI",cat:"Impostos e taxas",value:75.9,date:todayStr(6),status:"Pendente",payment:"Pix"}
+  ];
+  var settings=defaultSettings();
+  settings.salon="Studio Lumina Beauty";settings.owner="Studio Lumina";
+  settings.phone="(11) 98765-0000";settings.email="contato@studiolumina.com.br";
+  settings.address="Rua das Flores, 123 — Centro";settings.instagram="@studiolumina.beauty";
+  settings.pix="contato@studiolumina.com.br";
+  return{demo:true,clients:clients,services:services,team:team,appointments:appointments,stock:stock,expenses:expenses,settings:settings};
+}
+function emptyDB(){
+  var s=defaultSettings();
+  if(DB&&DB.settings){var th=DB.settings.theme;s.theme=th}
+  return{demo:false,clients:[],services:[],team:[],appointments:[],stock:[],expenses:[],settings:s};
+}
+
+/* ================= CÁLCULOS INTEGRADOS ================= */
+function clientById(id){return DB.clients.filter(function(c){return c.id===id})[0]||null}
+function serviceById(id){return DB.services.filter(function(s){return s.id===id})[0]||null}
+function teamById(id){return DB.team.filter(function(t){return t.id===id})[0]||null}
+function inPeriod(dateStr,period){
+  if(period==="tudo")return true;
+  var now=new Date(),d=new Date(dateStr+"T12:00:00");
+  if(period==="mes")return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
+  if(period==="30d"){var lim=new Date();lim.setDate(lim.getDate()-30);return d>=lim&&d<=new Date(todayStr(0)+"T23:59:59")}
+  if(period==="7d"){var l2=new Date();l2.setDate(l2.getDate()-7);return d>=l2}
+  return true;
+}
+function doneAppts(period){return DB.appointments.filter(function(a){return a.status==="Concluído"&&inPeriod(a.date,period||"tudo")})}
+function receita(period){return doneAppts(period).reduce(function(s,a){return s+(Number(a.value)||0)},0)}
+function despesasPagas(period){return DB.expenses.filter(function(e){return e.status==="Paga"&&inPeriod(e.date,period||"tudo")}).reduce(function(s,e){return s+(Number(e.value)||0)},0)}
+function despesasPendentes(){return DB.expenses.filter(function(e){return e.status==="Pendente"}).reduce(function(s,e){return s+(Number(e.value)||0)},0)}
+function comissoes(period){
+  return doneAppts(period).reduce(function(s,a){
+    var t=teamById(a.teamId);if(!t)return s;
+    return s+(Number(a.value)||0)*((Number(t.commission)||0)/100);
+  },0);
+}
+function lucro(period){return receita(period)-despesasPagas(period)-comissoes(period)}
+function ticketMedio(period){var d=doneAppts(period);return d.length?receita(period)/d.length:0}
+function margemServico(s){var p=Number(s.price)||0;if(!p)return 0;return Math.round(((p-(Number(s.cost)||0))/p)*100)}
+function estoqueCritico(){return DB.stock.filter(function(e){return (Number(e.qty)||0)<=(Number(e.min)||0)})}
+function clienteStats(id){
+  var done=DB.appointments.filter(function(a){return a.clientId===id&&a.status==="Concluído"});
+  var total=done.reduce(function(s,a){return s+(Number(a.value)||0)},0);
+  var last=done.map(function(a){return a.date}).sort().pop()||null;
+  var next=DB.appointments.filter(function(a){return a.clientId===id&&(a.status==="Pendente"||a.status==="Confirmado")&&a.date>=todayStr(0)})
+    .sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1})[0]||null;
+  return{visits:done.length,total:total,last:last,next:next};
+}
+function profissionalStats(id,period){
+  var done=doneAppts(period).filter(function(a){return a.teamId===id});
+  var rev=done.reduce(function(s,a){return s+(Number(a.value)||0)},0);
+  var t=teamById(id);
+  return{count:done.length,revenue:rev,commission:rev*((t?Number(t.commission)||0:0)/100)};
+}
+function servicoStats(id,period){
+  var done=doneAppts(period).filter(function(a){return a.serviceId===id});
+  return{count:done.length,revenue:done.reduce(function(s,a){return s+(Number(a.value)||0)},0)};
+}
+function statusBadge(st){
+  var map={"Pendente":"b-pendente","Confirmado":"b-confirmado","Concluído":"b-concluido","Cancelado":"b-cancelado","Paga":"b-paga"};
+  return '<span class="badge '+(map[st]||"b-cat")+'">'+esc(st)+"</span>";
+}
+function initials(name){var p=String(name||"?").trim().split(/\s+/);return ((p[0]||"")[0]||"")+((p[1]||"")[0]||"")}
+
+/* ================= AUTENTICAÇÃO ================= */
+function pwField(id,label,placeholder,autocomplete){
+  return '<div class="field"><label for="'+id+'">'+label+'</label><div class="pw-wrap">'+
+  '<input type="password" id="'+id+'" placeholder="'+placeholder+'" autocomplete="'+(autocomplete||"current-password")+'">'+
+  '<button type="button" class="eye-btn" data-eye="'+id+'" aria-label="Mostrar ou ocultar senha">'+icon("eye")+"</button></div></div>";
+}
+function bindEyes(root){
+  $$("[data-eye]",root||document).forEach(function(b){
+    b.onclick=function(){
+      var inp=document.getElementById(b.getAttribute("data-eye"));
+      if(!inp)return;
+      var show=inp.type==="password";
+      inp.type=show?"text":"password";
+      b.innerHTML=icon(show?"eyeOff":"eye");
+      inp.focus();
+    };
+  });
+}
+function authBrandHTML(){
+  return '<section class="auth-brand"><div class="glow"></div>'+
+  '<div class="brand-mark"><div class="brand-seal">'+icon("scissors")+'</div><div><div class="brand-name">BeautyStudio <em>Pro</em></div><div class="brand-sub">Premium</div></div></div>'+
+  "<h1>Seu studio de beleza, <em>organizado</em> com elegância.</h1>"+
+  '<p class="lead">Agenda, clientes, equipe, estoque e financeiro em um só lugar — feito para salões, studios e profissionais da beleza.</p>'+
+  '<div class="auth-feats">'+
+  "<div><span class=\"dot\">"+icon("calendar")+"</span>Agendamentos em lista e quadro Kanban</div>"+
+  "<div><span class=\"dot\">"+icon("trend")+"</span>Receita, comissões e lucro calculados sozinhos</div>"+
+  "<div><span class=\"dot\">"+icon("receipt")+"</span>Recibos prontos para imprimir e enviar no WhatsApp</div>"+
+  "</div></section>";
+}
+function renderAuth(msg,msgType){
+  var card="";
+  var alert=msg?'<div class="alert '+(msgType==="ok"?"alert-ok":"alert-error")+'">'+icon(msgType==="ok"?"check":"alert")+"<span>"+esc(msg)+"</span></div>":"";
+  if(authMode==="login"){
+    card="<h2>Bem-vinda de volta</h2><div class=\"gold-rule\"></div><p class=\"sub\">Entre com seu e-mail e senha para acessar seu studio.</p>"+alert+
+    '<form id="loginForm"><div class="field"><label for="liEmail">E-mail</label><input type="email" id="liEmail" placeholder="voce@email.com" autocomplete="email" required></div>'+
+    pwField("liPass","Senha","Sua senha")+
+    '<div class="forgot-row"><button type="button" class="link-btn" id="goRecover">Esqueci minha senha</button></div>'+
+    '<button class="btn btn-primary" type="submit">Entrar no meu studio</button></form>'+
+    '<p class="auth-switch">Ainda não tem conta? <button class="link-btn" id="goRegister">Criar conta grátis</button></p>';
+  }else if(authMode==="register"){
+    var opts=SECRET_QUESTIONS.map(function(q){return '<option value="'+esc(q)+'">'+esc(q)+"</option>"}).join("");
+    card="<h2>Criar sua conta</h2><div class=\"gold-rule\"></div><p class=\"sub\">Leva menos de um minuto. Você já entra com uma demonstração para conhecer o sistema.</p>"+alert+
+    '<form id="registerForm"><div class="field"><label for="rgName">Seu nome</label><input id="rgName" placeholder="Como podemos te chamar?" autocomplete="name" required></div>'+
+    '<div class="field"><label for="rgEmail">E-mail</label><input type="email" id="rgEmail" placeholder="voce@email.com" autocomplete="email" required></div>'+
+    pwField("rgPass","Senha (mínimo 8 caracteres)","Crie uma senha","new-password")+
+    pwField("rgPass2","Confirmar senha","Repita a senha","new-password")+
+    '<div class="field"><label for="rgQuestion">Pergunta secreta (para recuperar a senha)</label><select id="rgQuestion">'+opts+"</select></div>"+
+    '<div class="field"><label for="rgAnswer">Sua resposta secreta</label><input id="rgAnswer" placeholder="Resposta que só você sabe" required></div>'+
+    '<button class="btn btn-primary" type="submit">Criar conta e entrar</button></form>'+
+    '<p class="auth-switch">Já tem conta? <button class="link-btn" id="goLogin">Entrar</button></p>';
+  }else{
+    if(recoverStep===1){
+      card="<h2>Recuperar senha</h2><div class=\"gold-rule\"></div><p class=\"sub\">Informe o e-mail da sua conta para responder à pergunta secreta.</p>"+alert+
+      '<form id="recoverForm1"><div class="field"><label for="rcEmail">E-mail</label><input type="email" id="rcEmail" placeholder="voce@email.com" autocomplete="email" required></div>'+
+      '<button class="btn btn-primary" type="submit">Continuar</button></form>'+
+      '<p class="auth-switch"><button class="link-btn" id="goLogin">Voltar para entrar</button></p>';
+    }else{
+      var u=users.filter(function(x){return norm(x.email)===norm(recoverEmail)})[0];
+      card="<h2>Recuperar senha</h2><div class=\"gold-rule\"></div><p class=\"sub\">Responda à sua pergunta secreta e crie uma nova senha.</p>"+alert+
+      '<form id="recoverForm2"><div class="field"><label>Pergunta secreta</label><input value="'+esc(u?u.question:"")+'" disabled></div>'+
+      '<div class="field"><label for="rcAnswer">Sua resposta</label><input id="rcAnswer" placeholder="Digite sua resposta" required></div>'+
+      pwField("rcPass","Nova senha (mínimo 8 caracteres)","Nova senha","new-password")+
+      pwField("rcPass2","Confirmar nova senha","Repita a nova senha","new-password")+
+      '<button class="btn btn-primary" type="submit">Salvar nova senha</button></form>'+
+      '<p class="auth-switch"><button class="link-btn" id="goLogin">Voltar para entrar</button></p>';
+    }
+  }
+  $("#app").innerHTML='<div class="auth-wrap">'+authBrandHTML()+'<section class="auth-panel"><div class="auth-card">'+card+"</div></section></div>";
+  bindEyes();
+  var go=function(m){return function(){authMode=m;recoverStep=1;renderAuth()}};
+  if($("#goRegister"))$("#goRegister").onclick=go("register");
+  if($("#goLogin"))$("#goLogin").onclick=go("login");
+  if($("#goRecover"))$("#goRecover").onclick=go("recover");
+  if($("#loginForm"))$("#loginForm").onsubmit=function(e){
+    e.preventDefault();
+    var email=$("#liEmail").value.trim(),pass=$("#liPass").value;
+    var u=users.filter(function(x){return norm(x.email)===norm(email)})[0];
+    if(!u)return renderAuth("Não encontramos uma conta com esse e-mail. Confira ou crie sua conta.");
+    if(u.pass!==hash(pass))return renderAuth("Senha incorreta. Toque no olhinho para conferir o que digitou ou recupere pela pergunta secreta.");
+    enterApp(u);
+  };
+  if($("#registerForm"))$("#registerForm").onsubmit=function(e){
+    e.preventDefault();
+    var name=$("#rgName").value.trim(),email=$("#rgEmail").value.trim();
+    var p1=$("#rgPass").value,p2=$("#rgPass2").value;
+    var q=$("#rgQuestion").value,ans=$("#rgAnswer").value.trim();
+    if(name.length<2)return renderAuth("Informe seu nome para continuar.");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return renderAuth("Informe um e-mail válido.");
+    if(users.some(function(x){return norm(x.email)===norm(email)}))return renderAuth("Já existe uma conta com esse e-mail. Entre com sua senha ou recupere o acesso.");
+    if(p1.length<8)return renderAuth("A senha precisa ter pelo menos 8 caracteres.");
+    if(p1!==p2)return renderAuth("As senhas não são iguais. Toque no olhinho dos dois campos para conferir.");
+    if(ans.length<2)return renderAuth("Informe a resposta da pergunta secreta — é ela que recupera sua senha.");
+    var u={name:name,email:email,pass:hash(p1),question:q,answer:hash(norm(ans)),createdAt:todayStr(0)};
+    users.push(u);saveUsers();
+    enterApp(u,true);
+  };
+  if($("#recoverForm1"))$("#recoverForm1").onsubmit=function(e){
+    e.preventDefault();
+    var email=$("#rcEmail").value.trim();
+    var u=users.filter(function(x){return norm(x.email)===norm(email)})[0];
+    if(!u)return renderAuth("Não encontramos uma conta com esse e-mail neste aparelho/navegador.");
+    recoverEmail=u.email;recoverStep=2;renderAuth();
+  };
+  if($("#recoverForm2"))$("#recoverForm2").onsubmit=function(e){
+    e.preventDefault();
+    var u=users.filter(function(x){return norm(x.email)===norm(recoverEmail)})[0];
+    var ans=$("#rcAnswer").value,p1=$("#rcPass").value,p2=$("#rcPass2").value;
+    if(!u||u.answer!==hash(norm(ans)))return renderAuth("A resposta secreta não confere. Tente lembrar exatamente como cadastrou.");
+    if(p1.length<8)return renderAuth("A nova senha precisa ter pelo menos 8 caracteres.");
+    if(p1!==p2)return renderAuth("As senhas não são iguais. Toque no olhinho dos dois campos para conferir.");
+    u.pass=hash(p1);saveUsers();
+    authMode="login";recoverStep=1;
+    renderAuth("Senha alterada com sucesso! Agora entre com a nova senha.","ok");
+  };
+}
+function enterApp(u,isNew){
+  currentUser=u;
+  store.set("bsp_session",norm(u.email));
+  loadDB();
+  view="painel";
+  renderApp();
+  if(isNew)toast("Conta criada! Explore a demonstração e apague quando quiser começar do zero.","sparkle");
+  else toast("Bem-vinda, "+u.name.split(" ")[0]+"!","heart");
+}
+function logout(){
+  store.del("bsp_session");
+  currentUser=null;DB=null;authMode="login";
+  renderAuth("Você saiu da conta. Até logo!","ok");
+}
+
+
+/* ================= SHELL DO SISTEMA ================= */
+var NAV=[
+ {group:"Studio"},
+ {id:"painel",label:"Painel geral",icon:"grid"},
+ {id:"agenda",label:"Agendamentos",icon:"calendar"},
+ {id:"clientes",label:"Clientes",icon:"users"},
+ {id:"servicos",label:"Serviços",icon:"scissors"},
+ {id:"equipe",label:"Equipe",icon:"briefcase"},
+ {group:"Gestão"},
+ {id:"estoque",label:"Estoque",icon:"package",badge:function(){return estoqueCritico().length}},
+ {id:"despesas",label:"Despesas",icon:"wallet"},
+ {id:"recibos",label:"Recibos",icon:"receipt"},
+ {id:"relatorios",label:"Relatórios",icon:"chart"},
+ {group:"Conta"},
+ {id:"ajustes",label:"Ajustes do salão",icon:"settings"},
+ {id:"perfil",label:"Meu perfil",icon:"user"},
+ {id:"ajuda",label:"Ajuda e guia",icon:"help"}
+];
+var VIEW_TITLES={
+ painel:["Painel geral","O resumo do seu studio em tempo real"],
+ agenda:["Agendamentos","Organize a agenda em lista ou quadro Kanban"],
+ clientes:["Clientes","Histórico, gasto total e última visita calculados"],
+ servicos:["Serviços","Preços, duração e margem de cada serviço"],
+ equipe:["Equipe","Profissionais e comissões calculadas dos atendimentos"],
+ estoque:["Estoque","Produtos, quantidades e alertas de reposição"],
+ despesas:["Despesas","Contas pagas, pendentes e vencidas"],
+ recibos:["Recibos","Gerados automaticamente dos atendimentos concluídos"],
+ relatorios:["Relatórios","Números do período para decidir com clareza"],
+ ajustes:["Ajustes do salão","Dados que aparecem nos recibos, tema e backup"],
+ perfil:["Meu perfil","Sua conta, senha e pergunta secreta"],
+ ajuda:["Ajuda e guia","Como usar o sistema e cuidar dos seus dados"]
+};
+function navHTML(){
+  return NAV.map(function(n){
+    if(n.group)return '<div class="nav-label">'+n.group+"</div>";
+    var b=n.badge?n.badge():0;
+    return '<button class="nav-item'+(view===n.id?" active":"")+'" data-nav="'+n.id+'">'+icon(n.icon)+"<span>"+n.label+"</span>"+(b?'<span class="nav-badge">'+b+"</span>":"")+"</button>";
+  }).join("");
+}
+function renderApp(){
+  var salon=DB.settings.salon||"Meu Studio Beauty";
+  var crit=estoqueCritico().length;
+  var bottom=[
+    {id:"painel",label:"Painel",icon:"grid"},
+    {id:"agenda",label:"Agenda",icon:"calendar"},
+    {id:"clientes",label:"Clientes",icon:"users"},
+    {id:"recibos",label:"Recibos",icon:"receipt"},
+    {id:"mais",label:"Mais",icon:"menu",badge:crit}
+  ];
+  $("#app").innerHTML=
+  '<div class="shell">'+
+    '<aside class="sidebar">'+
+      '<div class="brand-mark"><div class="brand-seal">'+icon("scissors")+'</div><div><div class="brand-name">BeautyStudio <em>Pro</em></div><div class="brand-sub">Premium</div></div></div>'+
+      navHTML()+
+      '<div class="side-foot"><div class="side-user"><div class="avatar">'+esc(initials(currentUser.name).toUpperCase())+'</div><div style="min-width:0"><div class="nm">'+esc(currentUser.name)+'</div><div class="em">'+esc(currentUser.email)+'</div></div></div>'+
+      '<button class="nav-item" data-action="logout">'+icon("logout")+"<span>Sair da conta</span></button></div>"+
+    "</aside>"+
+    '<main class="main">'+
+      '<div class="topbar"><div><h1>'+VIEW_TITLES[view][0]+'</h1><div class="sub">'+VIEW_TITLES[view][1]+" · "+esc(salon)+'</div></div><div class="spacer"></div><div id="topActions"></div></div>'+
+      storageErrorHTML()+
+      (DB.demo?demoBannerHTML():"")+
+      '<div id="viewRoot"></div>'+
+    "</main>"+
+  "</div>"+
+  '<nav class="bottom-nav">'+bottom.map(function(b){
+    return '<button class="'+(view===b.id?"active":"")+'" data-nav="'+b.id+'">'+icon(b.icon)+"<span>"+b.label+"</span>"+(b.badge?'<span class="nav-badge">'+b.badge+"</span>":"")+"</button>";
+  }).join("")+"</nav>";
+  $$("[data-nav]").forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute("data-nav");
+      if(id==="mais")return openDrawer();
+      view=id;renderApp();window.scrollTo(0,0);
+    };
+  });
+  $$("[data-action]").forEach(function(b){b.onclick=function(){handleAction(b.getAttribute("data-action"),b)}});
+  renderView();
+}
+function demoBannerHTML(){
+  return '<div class="demo-banner">'+icon("sparkle")+'<div style="flex:1;min-width:220px"><div class="t">Você está vendo a demonstração</div><p>Clientes, agenda e números de exemplo para conhecer o sistema. Quando quiser começar com os dados reais do seu studio, apague a demonstração.</p></div>'+
+  '<button class="btn btn-gold btn-sm btn-auto" data-action="clear-demo">'+icon("trash","sm")+"Apagar demonstração</button></div>";
+}
+function openDrawer(){
+  openModal('<div class="modal-head"><div><h2>Menu</h2><div class="sub">'+esc(currentUser.name)+" · "+esc(currentUser.email)+'</div></div><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Fechar">'+icon("x")+"</button></div>"+
+  navHTML()+
+  '<button class="nav-item" data-action="logout">'+icon("logout")+"<span>Sair da conta</span></button>",true);
+  $$("#modalRoot [data-nav]").forEach(function(b){b.onclick=function(){closeModal();view=b.getAttribute("data-nav");renderApp();window.scrollTo(0,0)}});
+  $$("#modalRoot [data-action]").forEach(function(b){b.onclick=function(){handleAction(b.getAttribute("data-action"),b)}});
+}
+function setTopActions(html){
+  $("#topActions").innerHTML=html||"";
+  $$("#topActions [data-action]").forEach(function(b){b.onclick=function(){handleAction(b.getAttribute("data-action"),b)}});
+}
+function renderView(){
+  var fn={painel:vPainel,agenda:vAgenda,clientes:vClientes,servicos:vServicos,equipe:vEquipe,estoque:vEstoque,despesas:vDespesas,recibos:vRecibos,relatorios:vRelatorios,ajustes:vAjustes,perfil:vPerfil,ajuda:vAjuda}[view];
+  if(fn)fn($("#viewRoot"));
+  bindViewActions();
+}
+function bindViewActions(){
+  $$("#viewRoot [data-action]").forEach(function(b){
+    if(b._bound)return;b._bound=true;
+    b.onclick=function(){handleAction(b.getAttribute("data-action"),b)};
+  });
+}
+function emptyHTML(title,sub,btnAction,btnLabel){
+  return '<div class="panel"><div class="empty">'+icon("sparkle")+'<div class="serif">'+esc(title)+'</div><div>'+esc(sub)+"</div>"+
+  (btnAction?'<div style="margin-top:18px"><button class="btn btn-primary btn-auto" data-action="'+btnAction+'">'+icon("plus","sm")+esc(btnLabel)+"</button></div>":"")+"</div></div>";
+}
+function apptCard(a,compact){
+  var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId);
+  var when=a.date===todayStr(0)?"Hoje":(a.date===todayStr(1)?"Amanhã":fmtDate(a.date));
+  return '<div class="row-card"><div class="avatar" style="width:46px;height:46px">'+esc(initials(c?c.name:"?").toUpperCase())+"</div>"+
+  '<div class="grow"><div class="title">'+esc(c?c.name:"Cliente removida")+" "+statusBadge(a.status)+'</div>'+
+  '<div class="meta"><b>'+esc(s?s.name:"Serviço removido")+"</b> com "+esc(t?t.name:"—")+" · "+when+" às "+esc(a.time)+(a.notes?" · "+esc(a.notes):"")+"</div></div>"+
+  '<div class="stat-inline"><div><div class="v money">'+money(a.value)+'</div><div class="l">'+esc(a.payment||"")+"</div></div></div>"+
+  (compact?"":apptActions(a))+"</div>";
+}
+function apptActions(a){
+  var c=clientById(a.clientId);
+  var h='<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  if(a.status==="Pendente")h+='<button class="btn btn-soft btn-sm btn-auto" data-action="appt-status" data-id="'+a.id+'" data-status="Confirmado">'+icon("check","sm")+"Confirmar</button>";
+  if(a.status==="Confirmado"||a.status==="Pendente")h+='<button class="btn btn-sm btn-auto" style="background:var(--ok-soft);color:var(--ok)" data-action="appt-status" data-id="'+a.id+'" data-status="Concluído">'+icon("check","sm")+"Concluir</button>";
+  if(c&&c.phone)h+='<a class="icon-btn wa" target="_blank" rel="noopener" aria-label="WhatsApp da cliente" href="'+waLink(c.phone,"Olá, "+c.name.split(" ")[0]+"! Aqui é do "+(DB.settings.salon||"studio")+". Sobre seu horário de "+fmtDate(a.date)+" às "+a.time+"...")+'">'+icon("msg","sm")+"</a>";
+  if(a.status==="Concluído")h+='<button class="icon-btn" data-action="receipt" data-id="'+a.id+'" aria-label="Ver recibo">'+icon("receipt","sm")+"</button>";
+  h+='<button class="icon-btn" data-action="edit-appt" data-id="'+a.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>";
+  h+='<button class="icon-btn danger" data-action="del-appt" data-id="'+a.id+'" aria-label="Excluir">'+icon("trash","sm")+"</button></div>";
+  return h;
+}
+
+/* ================= PAINEL GERAL ================= */
+function vPainel(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-appt">'+icon("plus","sm")+"Novo agendamento</button>");
+  var rec=receita("30d"),des=despesasPagas("30d"),com=comissoes("30d"),luc=lucro("30d");
+  var doneMes=doneAppts("30d").length;
+  var hoje=DB.appointments.filter(function(a){return a.date===todayStr(0)&&a.status!=="Cancelado"}).sort(function(a,b){return a.time<b.time?-1:1});
+  var proximos=DB.appointments.filter(function(a){return a.date>todayStr(0)&&(a.status==="Pendente"||a.status==="Confirmado")}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1}).slice(0,5);
+  var crit=estoqueCritico();
+  var pend=DB.appointments.filter(function(a){return a.status==="Pendente"}).length;
+  /* gráfico 7 dias */
+  var days=[],max=1;
+  for(var i=6;i>=0;i--){
+    var d=todayStr(-i);
+    var v=DB.appointments.filter(function(a){return a.status==="Concluído"&&a.date===d}).reduce(function(s,a){return s+(Number(a.value)||0)},0);
+    if(v>max)max=v;
+    var lbl=new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
+    days.push({d:d,v:v,lbl:i===0?"hoje":lbl});
+  }
+  var bars=days.map(function(x){
+    var h=Math.max(3,Math.round(x.v/max*120));
+    return '<div class="bar-col"><div class="bv">'+(x.v?money(x.v).replace(",00",""):"")+'</div><div class="bar'+(x.d===todayStr(0)?" today":"")+'" style="height:'+h+'px"></div><div class="bl">'+x.lbl+"</div></div>";
+  }).join("");
+  /* top serviços do mês */
+  var topS=DB.services.map(function(s){var st=servicoStats(s.id,"30d");return{name:s.name,count:st.count,revenue:st.revenue}})
+    .filter(function(x){return x.count>0}).sort(function(a,b){return b.revenue-a.revenue}).slice(0,5);
+  var maxS=topS.length?topS[0].revenue:1;
+  var topHTML=topS.length?topS.map(function(x){
+    return '<div class="hbar-row"><div><b>'+esc(x.name)+'</b><div class="small muted">'+x.count+" atendimento(s)</div></div>"+
+    '<div class="hbar"><i style="width:'+Math.round(x.revenue/maxS*100)+'%"></i></div><div class="money"><b>'+money(x.revenue)+"</b></div></div>";
+  }).join(""):'<p class="muted" style="font-weight:300">Nenhum atendimento concluído neste mês ainda. Conclua um agendamento para ver os serviços que mais vendem.</p>';
+  /* aniversariantes do mês */
+  var mesAtual=new Date().getMonth()+1;
+  var aniv=DB.clients.filter(function(c){return c.birth&&parseInt(c.birth.split("-")[1],10)===mesAtual});
+  root.innerHTML=
+  '<div class="kpis">'+
+    kpi("Receita · 30 dias",money(rec),doneMes+" atendimento(s) concluído(s)","trend")+
+    kpi("Lucro · 30 dias",money(luc),"receita − despesas pagas − comissões","wallet")+
+    kpi("Ticket médio",money(ticketMedio("30d")),"por atendimento concluído","receipt")+
+    kpi("A pagar / pendente",money(despesasPendentes()+com),money(despesasPendentes())+" em despesas + "+money(com)+" em comissões","clock")+
+  "</div>"+
+  (crit.length?'<div class="alert alert-warn">'+icon("alert")+"<span><b>"+crit.length+" produto(s) em nível crítico</b> no estoque: "+crit.map(function(e){return esc(e.name)}).join(", ")+'. <button class="link-btn" data-action="go-estoque">Ver estoque</button></span></div>':"")+
+  (pend?'<div class="alert" style="background:var(--info-soft);color:#33506e;border:1px solid #c9d9ea">'+icon("calendar")+"<span>Você tem <b>"+pend+" agendamento(s) pendente(s)</b> aguardando confirmação. <button class=\"link-btn\" data-action=\"go-agenda-pendentes\" style=\"min-height:auto;padding:0\">Confirmar agora</button></span></div>":"")+
+  '<div class="grid-2"><div>'+
+    '<div class="panel"><div class="panel-head"><div><h2>Agenda de hoje</h2><div class="sub">'+hoje.length+" horário(s) · "+fmtDate(todayStr(0))+'</div></div><div style="flex:1"></div><button class="btn btn-ghost btn-sm btn-auto" data-action="go-agenda">Ver agenda</button></div>'+
+    (hoje.length?'<div class="rows">'+hoje.map(function(a){return apptCard(a)}).join("")+"</div>":'<p class="muted" style="font-weight:300">Nenhum horário hoje. Que tal aproveitar para chamar clientes no WhatsApp?</p>')+
+    "</div>"+
+    '<div class="panel"><div class="panel-head"><div><h2>Próximos horários</h2><div class="sub">Confirmados e pendentes dos próximos dias</div></div></div>'+
+    (proximos.length?'<div class="rows">'+proximos.map(function(a){return apptCard(a,true)}).join("")+"</div>":'<p class="muted" style="font-weight:300">Nada agendado para os próximos dias ainda.</p>')+
+    "</div></div>"+
+  "<div>"+
+    '<div class="panel"><div class="panel-head"><div><h2>Receita dos últimos 7 dias</h2><div class="sub">Somente atendimentos concluídos</div></div></div><div class="bars">'+bars+"</div></div>"+
+    '<div class="panel"><div class="panel-head"><div><h2>Serviços que mais vendem</h2><div class="sub">Últimos 30 dias, por receita</div></div></div>'+topHTML+"</div>"+
+    (aniv.length?'<div class="panel"><div class="panel-head"><div><h2>Aniversariantes do mês</h2><div class="sub">Uma mensagem carinhosa fideliza</div></div></div><div class="rows">'+
+      aniv.map(function(c){
+        return '<div class="row-card"><div class="avatar">'+esc(initials(c.name).toUpperCase())+'</div><div class="grow"><div class="title">'+esc(c.name)+'</div><div class="meta">Aniversário em '+fmtDateShort(c.birth)+"</div></div>"+
+        (c.phone?'<a class="icon-btn wa" target="_blank" rel="noopener" aria-label="Parabenizar no WhatsApp" href="'+waLink(c.phone,"Parabéns, "+c.name.split(" ")[0]+"! 🎉 Toda a equipe do "+(DB.settings.salon||"studio")+" te deseja um ano lindo. Preparamos um mimo especial para você neste mês!")+'">'+icon("msg","sm")+"</a>":"")+"</div>";
+      }).join("")+"</div></div>":"")+
+    '<div class="panel"><div class="panel-head"><div><h2>Resumo financeiro · 30 dias</h2><div class="sub">Como o lucro é calculado</div></div></div>'+
+      finLine("Receita (concluídos)",rec)+finLine("Despesas pagas",-des)+finLine("Comissões da equipe",-com)+
+      '<div class="r-line" style="display:flex;justify-content:space-between;padding:12px 0 2px;font-weight:600"><span>Lucro do período</span><span class="money" style="color:'+(luc>=0?"var(--ok)":"var(--bad)")+'">'+money(luc)+"</span></div>"+
+      '<p class="small muted" style="font-weight:300;margin:10px 0 0">Despesas pendentes ('+money(despesasPendentes())+") ainda não entram no lucro — entram quando forem marcadas como pagas.</p></div>"+
+  "</div></div>";
+}
+function kpi(label,value,hint,ic){
+  return '<div class="kpi"><div class="lb">'+icon(ic,"sm")+label+'</div><div class="vl money">'+value+'</div><div class="hint">'+hint+"</div></div>";
+}
+function finLine(label,v){
+  return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)"><span class="muted" style="font-weight:300">'+label+'</span><span class="money">'+(v<0?"− ":"")+money(Math.abs(v))+"</span></div>";
+}
+
+/* ================= AGENDA ================= */
+function vAgenda(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-appt">'+icon("plus","sm")+"Novo agendamento</button>");
+  var counts={Todos:DB.appointments.length};
+  STATUS_LIST.forEach(function(s){counts[s]=DB.appointments.filter(function(a){return a.status===s}).length});
+  var chips=["Todos"].concat(STATUS_LIST).map(function(s){
+    return '<button class="chip'+(filters.agendaStatus===s?" active":"")+'" data-chip-status="'+s+'">'+s+" ("+counts[s]+")</button>";
+  }).join("");
+  var whenChips=[["todos","Todos os dias"],["hoje","Hoje"],["semana","Próximos 7 dias"],["passados","Passados"]].map(function(w){
+    return '<button class="chip'+(filters.agendaWhen===w[0]?" active":"")+'" data-chip-when="'+w[0]+'">'+w[1]+"</button>";
+  }).join("");
+  root.innerHTML=
+  '<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="agendaQ" placeholder="Buscar por cliente, serviço ou profissional..." value="'+esc(filters.agendaQ)+'"></div>'+
+  '<div class="seg"><button data-mode="lista" class="'+(agendaMode==="lista"?"active":"")+'">Lista</button><button data-mode="kanban" class="'+(agendaMode==="kanban"?"active":"")+'">Kanban</button></div></div>'+
+  '<div class="chips" style="margin-bottom:10px">'+chips+"</div>"+
+  '<div class="chips" style="margin-bottom:18px">'+whenChips+"</div>"+
+  '<div id="agendaList"></div>';
+  $("#agendaQ").oninput=function(){filters.agendaQ=this.value;renderAgendaList()};
+  $$("[data-chip-status]").forEach(function(b){b.onclick=function(){filters.agendaStatus=b.getAttribute("data-chip-status");renderView()}});
+  $$("[data-chip-when]").forEach(function(b){b.onclick=function(){filters.agendaWhen=b.getAttribute("data-chip-when");renderView()}});
+  $$("[data-mode]").forEach(function(b){b.onclick=function(){agendaMode=b.getAttribute("data-mode");renderView()}});
+  renderAgendaList();
+}
+function filteredAppts(){
+  var q=norm(filters.agendaQ);
+  return DB.appointments.filter(function(a){
+    if(filters.agendaStatus!=="Todos"&&a.status!==filters.agendaStatus)return false;
+    if(filters.agendaWhen==="hoje"&&a.date!==todayStr(0))return false;
+    if(filters.agendaWhen==="semana"&&!(a.date>=todayStr(0)&&a.date<=todayStr(7)))return false;
+    if(filters.agendaWhen==="passados"&&!(a.date<todayStr(0)))return false;
+    if(q){
+      var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId);
+      var hay=norm((c?c.name:"")+" "+(s?s.name:"")+" "+(t?t.name:""));
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  }).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1});
+}
+function renderAgendaList(){
+  var box=$("#agendaList");if(!box)return;
+  if(agendaMode==="kanban"){
+    var q=norm(filters.agendaQ);
+    var base=DB.appointments.filter(function(a){
+      if(filters.agendaWhen==="hoje"&&a.date!==todayStr(0))return false;
+      if(filters.agendaWhen==="semana"&&!(a.date>=todayStr(0)&&a.date<=todayStr(7)))return false;
+      if(filters.agendaWhen==="passados"&&!(a.date<todayStr(0)))return false;
+      if(q){var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId);
+        if(norm((c?c.name:"")+" "+(s?s.name:"")+" "+(t?t.name:"")).indexOf(q)<0)return false;}
+      return true;
+    });
+    box.innerHTML='<p class="small muted" style="font-weight:300;margin:0 0 14px">Arraste os cartões entre as colunas (no computador) ou troque o status no seletor de cada cartão.</p><div class="kanban">'+
+    STATUS_LIST.map(function(st){
+      var items=base.filter(function(a){return a.status===st}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1});
+      var total=items.reduce(function(s,a){return s+(Number(a.value)||0)},0);
+      return '<div class="kcol" data-kcol="'+st+'"><div class="kcol-head">'+statusBadge(st)+'<span class="count">'+items.length+"</span></div>"+
+      '<div class="small muted" style="padding:0 4px 10px">'+money(total)+" em horários</div>"+
+      (items.length?items.map(kCard).join(""):'<p class="small muted" style="text-align:center;padding:18px 6px;font-weight:300">Nenhum horário aqui</p>')+
+      "</div>";
+    }).join("")+"</div>";
+    bindKanban();
+  }else{
+    var items=filteredAppts();
+    if(!DB.appointments.length){
+      box.innerHTML=emptyHTML("Sua agenda está vazia","Cadastre o primeiro agendamento e ele aparece aqui, no painel e nos relatórios.","new-appt","Novo agendamento");
+    }else if(!items.length){
+      box.innerHTML=emptyHTML("Nada encontrado","Nenhum agendamento bate com a busca e os filtros escolhidos.");
+    }else{
+      var total=items.filter(function(a){return a.status==="Concluído"}).reduce(function(s,a){return s+(Number(a.value)||0)},0);
+      box.innerHTML='<p class="small muted" style="font-weight:300;margin:0 0 12px">Mostrando '+items.length+" de "+DB.appointments.length+" agendamento(s)"+(total?" · "+money(total)+" já concluídos nesta lista":"")+'</p><div class="rows">'+items.map(function(a){return apptCard(a)}).join("")+"</div>";
+    }
+  }
+  bindViewActions();
+}
+function kCard(a){
+  var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId);
+  var when=a.date===todayStr(0)?"Hoje":(a.date===todayStr(1)?"Amanhã":fmtDate(a.date));
+  var opts=STATUS_LIST.map(function(st){return '<option value="'+st+'"'+(st===a.status?" selected":"")+">"+st+"</option>"}).join("");
+  return '<div class="kcard" draggable="true" data-kcard="'+a.id+'"><div class="title">'+esc(c?c.name:"Cliente removida")+'</div>'+
+  '<div class="meta"><b>'+esc(s?s.name:"Serviço")+"</b> · "+esc(t?t.name:"—")+"</div>"+
+  '<div class="meta">'+when+" às "+esc(a.time)+" · "+money(a.value)+"</div>"+
+  '<div class="foot"><select data-kstatus="'+a.id+'" aria-label="Mudar status">'+opts+"</select>"+
+  '<button class="icon-btn" data-action="edit-appt" data-id="'+a.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>"+
+  (a.status==="Concluído"?'<button class="icon-btn" data-action="receipt" data-id="'+a.id+'" aria-label="Recibo">'+icon("receipt","sm")+"</button>":"")+
+  "</div></div>";
+}
+function bindKanban(){
+  $$("[data-kstatus]").forEach(function(sel){
+    sel.onchange=function(){setApptStatus(sel.getAttribute("data-kstatus"),sel.value)};
+  });
+  $$("[data-kcard]").forEach(function(card){
+    card.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",card.getAttribute("data-kcard"))});
+  });
+  $$("[data-kcol]").forEach(function(col){
+    col.addEventListener("dragover",function(e){e.preventDefault();col.classList.add("drag-over")});
+    col.addEventListener("dragleave",function(){col.classList.remove("drag-over")});
+    col.addEventListener("drop",function(e){
+      e.preventDefault();col.classList.remove("drag-over");
+      var id=e.dataTransfer.getData("text/plain");
+      if(id)setApptStatus(id,col.getAttribute("data-kcol"));
+    });
+  });
+}
+function setApptStatus(id,status){
+  var a=DB.appointments.filter(function(x){return x.id===id})[0];
+  if(!a||a.status===status)return;
+  a.status=status;saveDB();
+  toast("Agendamento marcado como "+status.toLowerCase()+".","check");
+  renderApp();
+}
+
+/* ================= CLIENTES ================= */
+function vClientes(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-client">'+icon("plus","sm")+"Nova cliente</button>");
+  root.innerHTML='<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="clientesQ" placeholder="Buscar por nome, WhatsApp ou e-mail..." value="'+esc(filters.clientesQ)+'"></div></div><div id="clientesList"></div>';
+  $("#clientesQ").oninput=function(){filters.clientesQ=this.value;renderClientesList()};
+  renderClientesList();
+}
+function renderClientesList(){
+  var box=$("#clientesList");if(!box)return;
+  var q=norm(filters.clientesQ);
+  var items=DB.clients.filter(function(c){
+    return !q||norm(c.name+" "+c.phone+" "+c.email).indexOf(q)>=0;
+  }).sort(function(a,b){return a.name<b.name?-1:1});
+  if(!DB.clients.length){
+    box.innerHTML=emptyHTML("Nenhuma cliente ainda","Cadastre suas clientes para agendar, acompanhar o histórico e chamar no WhatsApp.","new-client","Cadastrar cliente");
+    bindViewActions();return;
+  }
+  if(!items.length){box.innerHTML=emptyHTML("Nada encontrado","Nenhuma cliente bate com essa busca.");return}
+  box.innerHTML='<p class="small muted" style="font-weight:300;margin:0 0 12px">'+items.length+" de "+DB.clients.length+" cliente(s)</p>"+
+  '<div class="rows">'+items.map(function(c){
+    var st=clienteStats(c.id);
+    return '<div class="row-card"><div class="avatar" style="width:48px;height:48px;font-size:1.1rem">'+esc(initials(c.name).toUpperCase())+"</div>"+
+    '<div class="grow"><div class="title">'+esc(c.name)+'</div><div class="meta">'+esc(c.phone||"sem WhatsApp")+(c.email?" · "+esc(c.email):"")+(c.birth?" · aniversário "+fmtDateShort(c.birth):"")+
+    (st.next?'<br>Próximo horário: <b>'+fmtDate(st.next.date)+" às "+esc(st.next.time)+"</b>":"")+"</div></div>"+
+    '<div class="stat-inline"><div><div class="v money">'+money(st.total)+'</div><div class="l">total gasto</div></div>'+
+    '<div><div class="v">'+st.visits+'</div><div class="l">visitas</div></div>'+
+    '<div><div class="v">'+(st.last?fmtDate(st.last):"—")+'</div><div class="l">última visita</div></div></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    (c.phone?'<a class="icon-btn wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="'+waLink(c.phone,"Olá, "+c.name.split(" ")[0]+"! Aqui é do "+(DB.settings.salon||"studio")+".")+'">'+icon("msg","sm")+"</a>":"")+
+    '<button class="btn btn-soft btn-sm btn-auto" data-action="client-history" data-id="'+c.id+'">Histórico</button>'+
+    '<button class="icon-btn" data-action="edit-client" data-id="'+c.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>"+
+    '<button class="icon-btn danger" data-action="del-client" data-id="'+c.id+'" aria-label="Excluir">'+icon("trash","sm")+"</button></div></div>";
+  }).join("")+"</div>";
+  bindViewActions();
+}
+
+
+/* ================= SERVIÇOS ================= */
+function vServicos(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-service">'+icon("plus","sm")+"Novo serviço</button>");
+  var cats=["Todas"].concat(SERVICE_CATS.filter(function(c){return DB.services.some(function(s){return s.cat===c})}));
+  root.innerHTML='<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="servicosQ" placeholder="Buscar serviço..." value="'+esc(filters.servicosQ)+'"></div></div>'+
+  '<div class="chips" style="margin-bottom:18px">'+cats.map(function(c){
+    return '<button class="chip'+(filters.servicosCat===c?" active":"")+'" data-chip-cat="'+esc(c)+'">'+esc(c)+"</button>";
+  }).join("")+'</div><div id="servicosList"></div>';
+  $("#servicosQ").oninput=function(){filters.servicosQ=this.value;renderServicosList()};
+  $$("[data-chip-cat]").forEach(function(b){b.onclick=function(){filters.servicosCat=b.getAttribute("data-chip-cat");renderView()}});
+  renderServicosList();
+}
+function renderServicosList(){
+  var box=$("#servicosList");if(!box)return;
+  var q=norm(filters.servicosQ);
+  var items=DB.services.filter(function(s){
+    if(filters.servicosCat!=="Todas"&&s.cat!==filters.servicosCat)return false;
+    return !q||norm(s.name+" "+s.cat).indexOf(q)>=0;
+  });
+  if(!DB.services.length){
+    box.innerHTML=emptyHTML("Nenhum serviço cadastrado","Cadastre os serviços do studio com preço e custo — a margem é calculada sozinha.","new-service","Cadastrar serviço");
+    bindViewActions();return;
+  }
+  if(!items.length){box.innerHTML=emptyHTML("Nada encontrado","Nenhum serviço bate com a busca/filtro.");return}
+  box.innerHTML='<p class="small muted" style="font-weight:300;margin:0 0 12px">'+items.length+" de "+DB.services.length+" serviço(s)</p>"+
+  '<div class="rows">'+items.map(function(s){
+    var st=servicoStats(s.id,"tudo"),mg=margemServico(s);
+    return '<div class="row-card"><div class="grow"><div class="title">'+esc(s.name)+' <span class="badge b-cat">'+esc(s.cat)+'</span></div>'+
+    '<div class="meta">'+esc(s.duration||0)+" min"+(s.desc?" · "+esc(s.desc):"")+"</div></div>"+
+    '<div class="stat-inline"><div><div class="v money">'+money(s.price)+'</div><div class="l">preço</div></div>'+
+    '<div><div class="v money">'+money(s.cost)+'</div><div class="l">custo</div></div>'+
+    '<div><div class="v" style="color:'+(mg>=50?"var(--ok)":mg>=25?"var(--warn)":"var(--bad)")+'">'+mg+'%</div><div class="l">margem</div></div>'+
+    '<div><div class="v">'+st.count+'</div><div class="l">realizados</div></div>'+
+    '<div><div class="v money">'+money(st.revenue)+'</div><div class="l">receita total</div></div></div>'+
+    '<div style="display:flex;gap:8px"><button class="icon-btn" data-action="edit-service" data-id="'+s.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>"+
+    '<button class="icon-btn danger" data-action="del-service" data-id="'+s.id+'" aria-label="Excluir">'+icon("trash","sm")+"</button></div></div>";
+  }).join("")+"</div>";
+  bindViewActions();
+}
+
+/* ================= EQUIPE ================= */
+function vEquipe(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-team">'+icon("plus","sm")+"Nova profissional</button>");
+  root.innerHTML='<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="equipeQ" placeholder="Buscar por nome ou cargo..." value="'+esc(filters.equipeQ)+'"></div></div><div id="equipeList"></div>';
+  $("#equipeQ").oninput=function(){filters.equipeQ=this.value;renderEquipeList()};
+  renderEquipeList();
+}
+function renderEquipeList(){
+  var box=$("#equipeList");if(!box)return;
+  var q=norm(filters.equipeQ);
+  var items=DB.team.filter(function(t){return !q||norm(t.name+" "+t.role).indexOf(q)>=0});
+  if(!DB.team.length){
+    box.innerHTML=emptyHTML("Equipe vazia","Cadastre as profissionais do studio para agendar e calcular comissões.","new-team","Cadastrar profissional");
+    bindViewActions();return;
+  }
+  if(!items.length){box.innerHTML=emptyHTML("Nada encontrado","Nenhuma profissional bate com essa busca.");return}
+  var totalComMes=comissoes("30d");
+  box.innerHTML='<div class="alert" style="background:var(--accent-soft);color:#6d551f;border:1px solid #e8d9b0">'+icon("wallet")+"<span>Comissões dos últimos 30 dias: <b>"+money(totalComMes)+"</b> (calculadas dos atendimentos concluídos).</span></div>"+
+  '<div class="rows">'+items.map(function(t){
+    var mes=profissionalStats(t.id,"30d"),total=profissionalStats(t.id,"tudo");
+    return '<div class="row-card"><div class="avatar" style="width:48px;height:48px;font-size:1.1rem">'+esc(initials(t.name).toUpperCase())+"</div>"+
+    '<div class="grow"><div class="title">'+esc(t.name)+'</div><div class="meta">'+esc(t.role||"Profissional")+(t.phone?" · "+esc(t.phone):"")+(t.email?" · "+esc(t.email):"")+"</div></div>"+
+    '<div class="stat-inline"><div><div class="v">'+(Number(t.commission)||0)+'%</div><div class="l">comissão</div></div>'+
+    '<div><div class="v">'+mes.count+'</div><div class="l">atend. 30 dias</div></div>'+
+    '<div><div class="v money">'+money(mes.revenue)+'</div><div class="l">receita 30 dias</div></div>'+
+    '<div><div class="v money" style="color:var(--primary-dark)">'+money(mes.commission)+'</div><div class="l">comissão 30 dias</div></div>'+
+    '<div><div class="v money">'+money(total.commission)+'</div><div class="l">comissão total</div></div></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    (t.phone?'<a class="icon-btn wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="'+waLink(t.phone,"Oi, "+t.name.split(" ")[0]+"! Sua comissão dos últimos 30 dias está em "+money(mes.commission)+" ("+mes.count+" atendimentos).")+'">'+icon("msg","sm")+"</a>":"")+
+    '<button class="icon-btn" data-action="edit-team" data-id="'+t.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>"+
+    '<button class="icon-btn danger" data-action="del-team" data-id="'+t.id+'" aria-label="Excluir">'+icon("trash","sm")+"</button></div></div>";
+  }).join("")+"</div>";
+  bindViewActions();
+}
+
+/* ================= ESTOQUE ================= */
+function vEstoque(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-stock">'+icon("plus","sm")+"Novo produto</button>");
+  var cats=["Todas"].concat(STOCK_CATS.filter(function(c){return DB.stock.some(function(s){return s.cat===c})}));
+  root.innerHTML='<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="estoqueQ" placeholder="Buscar produto ou fornecedor..." value="'+esc(filters.estoqueQ)+'"></div></div>'+
+  '<div class="chips" style="margin-bottom:18px">'+cats.map(function(c){
+    return '<button class="chip'+(filters.estoqueCat===c?" active":"")+'" data-chip-scat="'+esc(c)+'">'+esc(c)+"</button>";
+  }).join("")+'</div><div id="estoqueList"></div>';
+  $("#estoqueQ").oninput=function(){filters.estoqueQ=this.value;renderEstoqueList()};
+  $$("[data-chip-scat]").forEach(function(b){b.onclick=function(){filters.estoqueCat=b.getAttribute("data-chip-scat");renderView()}});
+  renderEstoqueList();
+}
+function renderEstoqueList(){
+  var box=$("#estoqueList");if(!box)return;
+  var q=norm(filters.estoqueQ);
+  var items=DB.stock.filter(function(e){
+    if(filters.estoqueCat!=="Todas"&&e.cat!==filters.estoqueCat)return false;
+    return !q||norm(e.name+" "+e.supplier+" "+e.cat).indexOf(q)>=0;
+  }).sort(function(a,b){
+    var ca=(Number(a.qty)||0)<=(Number(a.min)||0)?0:1,cb=(Number(b.qty)||0)<=(Number(b.min)||0)?0:1;
+    return ca-cb||(a.name<b.name?-1:1);
+  });
+  if(!DB.stock.length){
+    box.innerHTML=emptyHTML("Estoque vazio","Cadastre produtos e quantidades mínimas para receber alerta antes de faltar.","new-stock","Cadastrar produto");
+    bindViewActions();return;
+  }
+  var crit=estoqueCritico();
+  var valorTotal=DB.stock.reduce(function(s,e){return s+(Number(e.qty)||0)*(Number(e.cost)||0)},0);
+  box.innerHTML=
+  (crit.length?'<div class="alert alert-error">'+icon("alert")+"<span><b>"+crit.length+" produto(s) em nível crítico</b> — hora de repor: "+crit.map(function(e){return esc(e.name)+" ("+e.qty+" "+esc(e.unit||"un")+")"}).join(", ")+".</span></div>":
+   '<div class="alert alert-ok">'+icon("check")+"<span>Nenhum produto em nível crítico. Estoque saudável!</span></div>")+
+  '<p class="small muted" style="font-weight:300;margin:0 0 12px">'+items.length+" de "+DB.stock.length+" produto(s) · valor parado em estoque: <b>"+money(valorTotal)+"</b></p>"+
+  '<div class="rows">'+items.map(function(e){
+    var isCrit=(Number(e.qty)||0)<=(Number(e.min)||0);
+    return '<div class="row-card"'+(isCrit?' style="border-color:#eec9c3;background:#fdf6f4"':"")+'>'+
+    '<div class="grow"><div class="title">'+esc(e.name)+" "+(isCrit?'<span class="badge b-critico">Crítico</span>':'<span class="badge b-ok">OK</span>')+' <span class="badge b-cat">'+esc(e.cat)+'</span></div>'+
+    '<div class="meta">Fornecedor: '+esc(e.supplier||"—")+" · custo "+money(e.cost)+" / "+esc(e.unit||"un")+" · mínimo "+esc(e.min)+" "+esc(e.unit||"un")+"</div></div>"+
+    '<div style="display:flex;align-items:center;gap:8px"><button class="icon-btn" data-action="stock-minus" data-id="'+e.id+'" aria-label="Diminuir">−</button>'+
+    '<div style="text-align:center;min-width:64px"><div class="v" style="font-weight:700;font-size:1.15rem;color:'+(isCrit?"var(--bad)":"var(--ink)")+'">'+esc(e.qty)+'</div><div class="l small muted">'+esc(e.unit||"un")+"</div></div>"+
+    '<button class="icon-btn" data-action="stock-plus" data-id="'+e.id+'" aria-label="Aumentar">+</button></div>'+
+    '<div class="stat-inline"><div><div class="v money">'+money((Number(e.qty)||0)*(Number(e.cost)||0))+'</div><div class="l">em estoque</div></div></div>'+
+    '<div style="display:flex;gap:8px"><button class="icon-btn" data-action="edit-stock" data-id="'+e.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>"+
+    '<button class="icon-btn danger" data-action="del-stock" data-id="'+e.id+'" aria-label="Excluir">'+icon("trash","sm")+"</button></div></div>";
+  }).join("")+"</div>";
+  bindViewActions();
+}
+
+/* ================= DESPESAS ================= */
+function vDespesas(root){
+  setTopActions('<button class="btn btn-primary btn-auto" data-action="new-expense">'+icon("plus","sm")+"Nova despesa</button>");
+  var chips=["Todas","Paga","Pendente","Vencida"].map(function(s){
+    return '<button class="chip'+(filters.despesasStatus===s?" active":"")+'" data-chip-dstatus="'+s+'">'+s+"</button>";
+  }).join("");
+  root.innerHTML=
+  '<div class="kpis" style="grid-template-columns:repeat(3,1fr)">'+
+  kpi("Pagas no mês",money(despesasPagas("mes")),"já saíram do caixa","check")+
+  kpi("Pendentes",money(despesasPendentes()),DB.expenses.filter(function(e){return e.status==="Pendente"}).length+" conta(s) a pagar","clock")+
+  kpi("Vencidas",money(DB.expenses.filter(function(e){return e.status==="Pendente"&&e.date<todayStr(0)}).reduce(function(s,e){return s+(Number(e.value)||0)},0)),"pendentes com data passada","alert")+
+  "</div>"+
+  '<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="despesasQ" placeholder="Buscar despesa ou categoria..." value="'+esc(filters.despesasQ)+'"></div></div>'+
+  '<div class="chips" style="margin-bottom:18px">'+chips+'</div><div id="despesasList"></div>';
+  $("#despesasQ").oninput=function(){filters.despesasQ=this.value;renderDespesasList()};
+  $$("[data-chip-dstatus]").forEach(function(b){b.onclick=function(){filters.despesasStatus=b.getAttribute("data-chip-dstatus");renderView()}});
+  renderDespesasList();
+}
+function renderDespesasList(){
+  var box=$("#despesasList");if(!box)return;
+  var q=norm(filters.despesasQ);
+  var items=DB.expenses.filter(function(e){
+    if(filters.despesasStatus==="Paga"&&e.status!=="Paga")return false;
+    if(filters.despesasStatus==="Pendente"&&e.status!=="Pendente")return false;
+    if(filters.despesasStatus==="Vencida"&&!(e.status==="Pendente"&&e.date<todayStr(0)))return false;
+    return !q||norm(e.desc+" "+e.cat).indexOf(q)>=0;
+  }).sort(function(a,b){return a.date<b.date?1:-1});
+  if(!DB.expenses.length){
+    box.innerHTML=emptyHTML("Nenhuma despesa lançada","Lance aluguel, produtos e contas para o lucro do painel ficar certinho.","new-expense","Lançar despesa");
+    bindViewActions();return;
+  }
+  if(!items.length){box.innerHTML=emptyHTML("Nada encontrado","Nenhuma despesa bate com a busca/filtro.");return}
+  box.innerHTML='<div class="rows">'+items.map(function(e){
+    var vencida=e.status==="Pendente"&&e.date<todayStr(0);
+    return '<div class="row-card"'+(vencida?' style="border-color:#eec9c3;background:#fdf6f4"':"")+'>'+
+    '<div class="grow"><div class="title">'+esc(e.desc)+" "+(vencida?'<span class="badge b-critico">Vencida</span>':statusBadge(e.status))+' <span class="badge b-cat">'+esc(e.cat)+'</span></div>'+
+    '<div class="meta">'+fmtDate(e.date)+(e.payment?" · "+esc(e.payment):"")+"</div></div>"+
+    '<div class="stat-inline"><div><div class="v money" style="font-size:1.1rem">'+money(e.value)+"</div></div></div>"+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    (e.status==="Pendente"?'<button class="btn btn-sm btn-auto" style="background:var(--ok-soft);color:var(--ok)" data-action="expense-pay" data-id="'+e.id+'">'+icon("check","sm")+"Marcar paga</button>":
+     '<button class="btn btn-ghost btn-sm btn-auto" data-action="expense-unpay" data-id="'+e.id+'">Reabrir</button>')+
+    '<button class="icon-btn" data-action="edit-expense" data-id="'+e.id+'" aria-label="Editar">'+icon("pencil","sm")+"</button>"+
+    '<button class="icon-btn danger" data-action="del-expense" data-id="'+e.id+'" aria-label="Excluir">'+icon("trash","sm")+"</button></div></div>";
+  }).join("")+"</div>";
+  bindViewActions();
+}
+
+/* ================= RECIBOS ================= */
+function vRecibos(root){
+  setTopActions("");
+  root.innerHTML='<div class="toolbar"><div class="search-box">'+icon("search")+'<input id="recibosQ" placeholder="Buscar por cliente ou serviço..." value="'+esc(filters.recibosQ)+'"></div></div><div id="recibosList"></div>';
+  $("#recibosQ").oninput=function(){filters.recibosQ=this.value;renderRecibosList()};
+  renderRecibosList();
+}
+function renderRecibosList(){
+  var box=$("#recibosList");if(!box)return;
+  var q=norm(filters.recibosQ);
+  var items=doneAppts("tudo").filter(function(a){
+    if(!q)return true;
+    var c=clientById(a.clientId),s=serviceById(a.serviceId);
+    return norm((c?c.name:"")+" "+(s?s.name:"")).indexOf(q)>=0;
+  }).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?1:-1});
+  if(!items.length){
+    box.innerHTML=emptyHTML("Nenhum recibo ainda","Quando um agendamento for marcado como Concluído, o recibo dele aparece aqui automaticamente.");
+    return;
+  }
+  var total=items.reduce(function(s,a){return s+(Number(a.value)||0)},0);
+  box.innerHTML='<p class="small muted" style="font-weight:300;margin:0 0 12px">'+items.length+" recibo(s) · total recebido: <b>"+money(total)+"</b></p>"+
+  '<div class="rows">'+items.map(function(a){
+    var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId);
+    return '<div class="row-card"><div class="grow"><div class="title">Recibo — '+esc(c?c.name:"Cliente")+'</div>'+
+    '<div class="meta"><b>'+esc(s?s.name:"Serviço")+"</b> com "+esc(t?t.name:"—")+" · "+fmtDate(a.date)+" às "+esc(a.time)+" · "+esc(a.payment||"")+"</div></div>"+
+    '<div class="stat-inline"><div><div class="v money" style="font-size:1.1rem">'+money(a.value)+"</div></div></div>"+
+    '<button class="btn btn-soft btn-sm btn-auto" data-action="receipt" data-id="'+a.id+'">'+icon("receipt","sm")+"Ver recibo</button></div>";
+  }).join("")+"</div>";
+  bindViewActions();
+}
+function receiptHTML(a){
+  var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId),st=DB.settings;
+  var salon=st.salon||"Meu Studio Beauty";
+  function line(l,v){return v?'<div class="r-line"><span class="muted">'+l+'</span><b style="text-align:right">'+esc(v)+"</b></div>":""}
+  return '<div class="receipt"><div class="r-head">'+
+  '<div class="serif" style="font-size:1.6rem">'+esc(salon)+"</div>"+
+  (st.address?'<div class="small muted">'+esc(st.address)+"</div>":"")+
+  (st.phone||st.email?'<div class="small muted">'+esc([st.phone,st.email].filter(Boolean).join(" · "))+"</div>":"")+
+  (st.doc?'<div class="small muted">'+esc(st.doc)+"</div>":"")+
+  (st.instagram?'<div class="small muted">'+esc(st.instagram)+"</div>":"")+
+  '<div style="margin-top:12px"><span class="badge b-cat">Recibo de atendimento</span></div></div>'+
+  line("Cliente",c?c.name:"—")+
+  line("Serviço",s?s.name:"—")+
+  line("Profissional",t?t.name:"—")+
+  line("Data e horário",fmtDate(a.date)+" às "+a.time)+
+  line("Forma de pagamento",a.payment||"—")+
+  (a.notes?line("Observações",a.notes):"")+
+  '<div class="r-total"><span>Total pago</span><span class="v money">'+money(a.value)+"</span></div>"+
+  (st.pix?'<p class="small muted" style="text-align:center;margin:14px 0 0">Chave Pix: '+esc(st.pix)+"</p>":"")+
+  '<p class="serif" style="text-align:center;font-style:italic;margin:14px 0 0;color:var(--primary-dark)">'+esc(st.receiptMsg||"Obrigada pela preferência!")+"</p></div>";
+}
+function openReceipt(id){
+  var a=DB.appointments.filter(function(x){return x.id===id})[0];
+  if(!a)return;
+  var c=clientById(a.clientId),s=serviceById(a.serviceId);
+  var msg="Olá, "+(c?c.name.split(" ")[0]:"")+"! Segue o resumo do seu atendimento no "+(DB.settings.salon||"studio")+":\n\n"+
+    "Serviço: "+(s?s.name:"")+"\nData: "+fmtDate(a.date)+" às "+a.time+"\nValor: "+money(a.value)+"\nPagamento: "+(a.payment||"")+"\n\n"+(DB.settings.receiptMsg||"Obrigada pela preferência!");
+  openModal('<div class="modal-head"><div><h2>Recibo</h2><div class="sub">Com os dados reais do seu salão (Ajustes)</div></div><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Fechar">'+icon("x")+"</button></div>"+
+  receiptHTML(a)+
+  '<div class="modal-actions" style="margin-top:18px">'+
+  '<button class="btn btn-primary" id="printReceipt">'+icon("printer","sm")+"Baixar recibo p/ imprimir</button>"+
+  (c&&c.phone?'<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+waLink(c.phone,msg)+'">'+icon("msg","sm")+"Enviar no WhatsApp</a>":"")+
+  "</div>"+
+  '<p class="small muted" style="text-align:center;font-weight:300;margin:12px 0 0">O recibo baixa em um arquivo pronto: abra e use Imprimir do navegador (Ctrl+P) para imprimir ou salvar em PDF.</p>');
+  $("#printArea").innerHTML=receiptHTML(a);
+  $("#printReceipt").onclick=function(){
+    var css="body{font-family:Georgia,serif;color:#2c2025;background:#faf6f1;margin:0;padding:32px}"+
+    ".receipt{max-width:560px;margin:0 auto;background:#fff;border:1.5px dashed #c19a4b;border-radius:18px;padding:32px}"+
+    ".r-head{text-align:center;border-bottom:1px solid #eee0dd;padding-bottom:16px;margin-bottom:16px}"+
+    ".serif{font-size:1.6rem}.small{font-size:.85rem}.muted{color:#8a767d}"+
+    ".badge{display:inline-block;background:#f5ecd9;color:#8a6d2f;border-radius:999px;padding:3px 12px;font-size:.8rem;font-family:sans-serif}"+
+    ".r-line{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed #eee0dd;font-family:sans-serif;font-size:.95rem}"+
+    ".r-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:#f7e8ea;border-radius:12px;padding:14px 16px;font-family:sans-serif}"+
+    ".r-total .v{font-size:1.5rem;font-weight:700;color:#8e4a56}"+
+    "@media print{body{background:#fff;padding:0}.receipt{border-color:#999}}";
+    downloadFile("recibo-"+(c?norm(c.name).replace(/[^a-z0-9]+/g,"-"):"cliente")+"-"+a.date+".html",
+      "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><title>Recibo</title><style>"+css+"</style></head><body>"+receiptHTML(a)+"</body></html>",
+      "text/html;charset=utf-8");
+    toast("Recibo baixado! Abra o arquivo para imprimir ou salvar em PDF.","printer");
+  };
+}
+
+
+/* ================= RELATÓRIOS ================= */
+function vRelatorios(root){
+  setTopActions("");
+  var period=filters.relPeriodo;
+  var periods=[["mes","Este mês"],["30d","Últimos 30 dias"],["7d","Últimos 7 dias"],["tudo","Tudo"]];
+  var rec=receita(period),des=despesasPagas(period),com=comissoes(period),luc=lucro(period);
+  var done=doneAppts(period);
+  var cancelados=DB.appointments.filter(function(a){return a.status==="Cancelado"&&inPeriod(a.date,period)}).length;
+  var pendentes=DB.appointments.filter(function(a){return a.status==="Pendente"}).length;
+  function hbars(rows,emptyMsg){
+    if(!rows.length)return '<p class="muted" style="font-weight:300">'+emptyMsg+"</p>";
+    var max=Math.max.apply(null,rows.map(function(r){return r.value}).concat([1]));
+    return rows.map(function(r){
+      return '<div class="hbar-row"><div><b>'+esc(r.label)+'</b>'+(r.sub?'<div class="small muted">'+esc(r.sub)+"</div>":"")+"</div>"+
+      '<div class="hbar"><i style="width:'+Math.max(2,Math.round(r.value/max*100))+'%"></i></div><div class="money"><b>'+money(r.value)+"</b></div></div>";
+    }).join("");
+  }
+  var byService=DB.services.map(function(s){var st=servicoStats(s.id,period);return{label:s.name,sub:st.count+" atendimento(s) · margem "+margemServico(s)+"%",value:st.revenue}})
+    .filter(function(r){return r.value>0}).sort(function(a,b){return b.value-a.value});
+  var byTeam=DB.team.map(function(t){var st=profissionalStats(t.id,period);return{label:t.name,sub:st.count+" atendimento(s) · comissão "+money(st.commission),value:st.revenue}})
+    .filter(function(r){return r.value>0}).sort(function(a,b){return b.value-a.value});
+  var payMap={};
+  done.forEach(function(a){var k=a.payment||"Não informado";payMap[k]=(payMap[k]||0)+(Number(a.value)||0)});
+  var byPay=Object.keys(payMap).map(function(k){return{label:k,value:payMap[k]}}).sort(function(a,b){return b.value-a.value});
+  var expMap={};
+  DB.expenses.filter(function(e){return e.status==="Paga"&&inPeriod(e.date,period)}).forEach(function(e){expMap[e.cat]=(expMap[e.cat]||0)+(Number(e.value)||0)});
+  var byExp=Object.keys(expMap).map(function(k){return{label:k,value:expMap[k]}}).sort(function(a,b){return b.value-a.value});
+  var topClients=DB.clients.map(function(c){var st=clienteStats(c.id);return{label:c.name,sub:st.visits+" visita(s)"+(st.last?" · última "+fmtDate(st.last):""),value:st.total}})
+    .filter(function(r){return r.value>0}).sort(function(a,b){return b.value-a.value}).slice(0,5);
+  root.innerHTML=
+  '<div class="chips" style="margin-bottom:18px">'+periods.map(function(p){
+    return '<button class="chip'+(period===p[0]?" active":"")+'" data-period="'+p[0]+'">'+p[1]+"</button>";
+  }).join("")+"</div>"+
+  '<div class="kpis">'+
+  kpi("Receita",money(rec),done.length+" atendimento(s) concluído(s)","trend")+
+  kpi("Despesas pagas",money(des),"no período escolhido","wallet")+
+  kpi("Comissões",money(com),"da equipe, no período","briefcase")+
+  kpi("Lucro",money(luc),"receita − despesas − comissões","sparkle")+
+  "</div>"+
+  '<div class="kpis">'+
+  kpi("Ticket médio",money(ticketMedio(period)),"por atendimento","receipt")+
+  kpi("Cancelamentos",String(cancelados),"no período","x")+
+  kpi("Pendentes agora",String(pendentes),"aguardando confirmação","clock")+
+  kpi("Despesas a pagar",money(despesasPendentes()),"todas as pendentes","alert")+
+  "</div>"+
+  '<div class="grid-2"><div>'+
+  '<div class="panel"><div class="panel-head"><h2>Receita por serviço</h2></div>'+hbars(byService,"Nenhum atendimento concluído no período.")+"</div>"+
+  '<div class="panel"><div class="panel-head"><h2>Receita por profissional</h2></div>'+hbars(byTeam,"Nenhum atendimento concluído no período.")+"</div>"+
+  "</div><div>"+
+  '<div class="panel"><div class="panel-head"><h2>Formas de pagamento</h2></div>'+hbars(byPay,"Nenhum recebimento no período.")+"</div>"+
+  '<div class="panel"><div class="panel-head"><h2>Despesas pagas por categoria</h2></div>'+hbars(byExp,"Nenhuma despesa paga no período.")+"</div>"+
+  '<div class="panel"><div class="panel-head"><div><h2>Clientes que mais investem</h2><div class="sub">Total gasto em todo o histórico</div></div></div>'+hbars(topClients,"Nenhuma cliente com atendimento concluído ainda.")+"</div>"+
+  "</div></div>";
+  $$("[data-period]").forEach(function(b){b.onclick=function(){filters.relPeriodo=b.getAttribute("data-period");renderView()}});
+}
+
+/* ================= AJUSTES ================= */
+function vAjustes(root){
+  setTopActions("");
+  var s=DB.settings;
+  function f(id,label,val,ph,type){
+    return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'"></div>';
+  }
+  root.innerHTML=
+  '<div class="grid-2"><div>'+
+  '<form class="panel" id="settingsForm"><div class="panel-head"><div><h2>Dados do salão</h2><div class="sub">Aparecem no recibo da cliente</div></div></div>'+
+  '<div class="form-grid">'+
+  '<div class="full">'+f("stSalon","Nome do salão / studio",s.salon,"Ex.: Studio Lumina Beauty")+"</div>"+
+  f("stOwner","Responsável",s.owner,"Seu nome")+
+  f("stPhone","WhatsApp do salão",s.phone,"(11) 98765-4321","tel")+
+  f("stEmail","E-mail",s.email,"contato@seustudio.com.br","email")+
+  f("stInstagram","Instagram",s.instagram,"@seustudio")+
+  '<div class="full">'+f("stAddress","Endereço",s.address,"Rua, número — bairro/cidade")+"</div>"+
+  f("stDoc","CNPJ ou CPF (opcional)",s.doc,"00.000.000/0001-00")+
+  f("stPix","Chave Pix",s.pix,"Sua chave Pix")+
+  '<div class="field full"><label for="stMsg">Mensagem no recibo</label><textarea id="stMsg" placeholder="Obrigada pela preferência!">'+esc(s.receiptMsg||"")+"</textarea></div>"+
+  '</div><button class="btn btn-primary" type="submit">Salvar ajustes</button></form>'+
+  '<div class="panel"><div class="panel-head"><div><h2>Tema de cores</h2><div class="sub">Temas claros e elegantes — a escolha fica salva</div></div></div>'+
+  '<div class="theme-swatches">'+THEMES.map(function(t){
+    return '<button class="swatch'+((s.theme||"rose")===t.id?" active":"")+'" data-theme-pick="'+t.id+'"><div class="ball" style="background:linear-gradient(135deg,'+t.c1+" 55%,"+t.c2+')"></div><span>'+t.name+"</span></button>";
+  }).join("")+"</div></div>"+
+  "</div><div>"+
+  '<div class="panel"><div class="panel-head"><div><h2>Backup e exportação</h2><div class="sub">Seus dados ficam neste navegador — o backup é sua segurança</div></div></div>'+
+  '<div class="rows">'+
+  backupRow("download","Baixar backup completo (JSON)","Todos os dados da conta em um arquivo. Guarde em lugar seguro.","backup-json")+
+  backupRow("upload","Restaurar backup","Volta os dados de um arquivo de backup baixado antes.","restore-json")+
+  backupRow("users","Exportar clientes (CSV)","Planilha com nome, WhatsApp, e-mail e total gasto.","csv-clientes")+
+  backupRow("calendar","Exportar agendamentos (CSV)","Planilha com data, cliente, serviço, valor e status.","csv-agenda")+
+  backupRow("download","Baixar o sistema (HTML)","Arquivo único do BeautyStudio Pro para abrir em qualquer aparelho, mesmo sem internet.","download-html")+
+  '</div><input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></div>'+
+  '<div class="panel"><div class="panel-head"><div><h2>Zona de cuidado</h2><div class="sub">Ações que apagam dados — sempre com confirmação</div></div></div>'+
+  '<div class="rows">'+
+  (DB.demo?backupRow("sparkle","Apagar demonstração","Remove clientes, agenda e números de exemplo e começa do zero.","clear-demo"):"")+
+  backupRow("trash","Apagar todos os dados","Apaga clientes, agenda, serviços, equipe, estoque e despesas desta conta.","wipe-data")+
+  "</div></div>"+
+  "</div></div>";
+  $("#settingsForm").onsubmit=function(e){
+    e.preventDefault();
+    DB.settings.salon=$("#stSalon").value.trim();
+    DB.settings.owner=$("#stOwner").value.trim();
+    DB.settings.phone=$("#stPhone").value.trim();
+    DB.settings.email=$("#stEmail").value.trim();
+    DB.settings.instagram=$("#stInstagram").value.trim();
+    DB.settings.address=$("#stAddress").value.trim();
+    DB.settings.doc=$("#stDoc").value.trim();
+    DB.settings.pix=$("#stPix").value.trim();
+    DB.settings.receiptMsg=$("#stMsg").value.trim();
+    saveDB();toast("Ajustes salvos! Os recibos já usam os novos dados.","check");renderApp();
+  };
+  $$("[data-theme-pick]").forEach(function(b){
+    b.onclick=function(){
+      DB.settings.theme=b.getAttribute("data-theme-pick");
+      applyTheme(DB.settings.theme);saveDB();renderApp();
+      toast("Tema aplicado e salvo.","sparkle");
+    };
+  });
+  var rf=$("#restoreFile");
+  if(rf)rf.onchange=function(){
+    var file=rf.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(reader.result);
+        if(!data||!Array.isArray(data.clients)||!Array.isArray(data.appointments))throw new Error("formato");
+        confirmModal("Restaurar backup?","Os dados atuais desta conta serão substituídos pelos dados do arquivo de backup. Essa ação não tem volta.","Sim, restaurar",function(){
+          DB=data;
+          if(!DB.settings)DB.settings=defaultSettings();
+          applyTheme(DB.settings.theme||"rose");
+          saveDB();view="painel";renderApp();
+          toast("Backup restaurado com sucesso!","check");
+        });
+      }catch(err){
+        toast("Esse arquivo não é um backup válido do BeautyStudio Pro.","alert");
+      }
+      rf.value="";
+    };
+    reader.readAsText(file);
+  };
+  bindViewActions();
+}
+function backupRow(ic,title,sub,action){
+  return '<div class="row-card" style="box-shadow:none"><div class="avatar" style="background:var(--primary-soft);color:var(--primary-dark)">'+icon(ic,"sm")+'</div>'+
+  '<div class="grow"><div class="title" style="font-size:1rem">'+title+'</div><div class="meta">'+sub+"</div></div>"+
+  '<button class="btn btn-ghost btn-sm btn-auto" data-action="'+action+'">Abrir</button></div>';
+}
+function downloadFile(name,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},2000);
+}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+
+/* ================= PERFIL ================= */
+function vPerfil(root){
+  setTopActions("");
+  var opts=SECRET_QUESTIONS.map(function(q){
+    return '<option value="'+esc(q)+'"'+(q===currentUser.question?" selected":"")+">"+esc(q)+"</option>";
+  }).join("");
+  root.innerHTML=
+  '<div class="grid-2"><div>'+
+  '<div class="panel"><div class="panel-head"><div class="avatar" style="width:56px;height:56px;font-size:1.3rem">'+esc(initials(currentUser.name).toUpperCase())+'</div><div><h2>'+esc(currentUser.name)+'</h2><div class="sub">'+esc(currentUser.email)+"</div></div></div>"+
+  '<form id="profileForm"><div class="field"><label for="pfName">Seu nome</label><input id="pfName" value="'+esc(currentUser.name)+'"></div>'+
+  '<div class="field"><label>E-mail (login)</label><input value="'+esc(currentUser.email)+'" disabled></div>'+
+  '<button class="btn btn-primary" type="submit">Salvar nome</button></form></div>'+
+  '<div class="panel"><div class="panel-head"><div><h2>Demonstração</h2><div class="sub">'+(DB.demo?"Os dados de exemplo ainda estão no sistema.":"A demonstração já foi apagada. O sistema está só com os seus dados.")+"</div></div></div>"+
+  (DB.demo?'<button class="btn btn-gold btn-auto" data-action="clear-demo">'+icon("trash","sm")+"Apagar demonstração e começar do zero</button>":
+   '<p class="muted" style="font-weight:300;margin:0">Tudo certo por aqui.</p>')+
+  "</div></div><div>"+
+  '<form class="panel" id="passForm"><div class="panel-head"><div><h2>Trocar senha</h2><div class="sub">Use o olhinho para conferir o que digitou</div></div></div>'+
+  pwField("pfCurrent","Senha atual","Sua senha atual")+
+  pwField("pfNew","Nova senha (mínimo 8 caracteres)","Nova senha","new-password")+
+  pwField("pfNew2","Confirmar nova senha","Repita a nova senha","new-password")+
+  '<div id="passMsg"></div><button class="btn btn-primary" type="submit">Trocar senha</button></form>'+
+  '<form class="panel" id="secretForm"><div class="panel-head"><div><h2>Pergunta secreta</h2><div class="sub">É ela que recupera sua senha se você esquecer</div></div></div>'+
+  '<div class="field"><label for="pfQuestion">Pergunta</label><select id="pfQuestion">'+opts+"</select></div>"+
+  '<div class="field"><label for="pfAnswer">Nova resposta secreta</label><input id="pfAnswer" placeholder="Digite a nova resposta"></div>'+
+  pwField("pfSecretPass","Confirme com sua senha atual","Sua senha atual")+
+  '<div id="secretMsg"></div><button class="btn btn-primary" type="submit">Salvar pergunta secreta</button></form>'+
+  '<div class="panel"><button class="btn btn-danger btn-auto" data-action="logout">'+icon("logout","sm")+"Sair da conta</button></div>"+
+  "</div></div>";
+  bindEyes(root);
+  $("#profileForm").onsubmit=function(e){
+    e.preventDefault();
+    var name=$("#pfName").value.trim();
+    if(name.length<2)return toast("Informe seu nome.","alert");
+    currentUser.name=name;saveUsers();toast("Nome atualizado!","check");renderApp();
+  };
+  $("#passForm").onsubmit=function(e){
+    e.preventDefault();
+    var cur=$("#pfCurrent").value,n1=$("#pfNew").value,n2=$("#pfNew2").value;
+    var msg=$("#passMsg");
+    function err(t){msg.innerHTML='<div class="alert alert-error">'+icon("alert")+"<span>"+t+"</span></div>"}
+    if(hash(cur)!==currentUser.pass)return err("A senha atual não confere.");
+    if(n1.length<8)return err("A nova senha precisa ter pelo menos 8 caracteres.");
+    if(n1!==n2)return err("As novas senhas não são iguais. Toque no olhinho para conferir.");
+    currentUser.pass=hash(n1);saveUsers();
+    msg.innerHTML='<div class="alert alert-ok">'+icon("check")+"<span>Senha trocada com sucesso!</span></div>";
+    $("#pfCurrent").value="";$("#pfNew").value="";$("#pfNew2").value="";
+  };
+  $("#secretForm").onsubmit=function(e){
+    e.preventDefault();
+    var ans=$("#pfAnswer").value.trim(),pass=$("#pfSecretPass").value;
+    var msg=$("#secretMsg");
+    function err(t){msg.innerHTML='<div class="alert alert-error">'+icon("alert")+"<span>"+t+"</span></div>"}
+    if(hash(pass)!==currentUser.pass)return err("A senha atual não confere.");
+    if(ans.length<2)return err("Informe a nova resposta secreta.");
+    currentUser.question=$("#pfQuestion").value;
+    currentUser.answer=hash(norm(ans));
+    saveUsers();
+    msg.innerHTML='<div class="alert alert-ok">'+icon("check")+"<span>Pergunta secreta atualizada!</span></div>";
+    $("#pfAnswer").value="";$("#pfSecretPass").value="";
+  };
+  bindViewActions();
+}
+
+/* ================= AJUDA ================= */
+function vAjuda(root){
+  setTopActions("");
+  var items=[
+    ["Primeiros passos","Explore a demonstração para conhecer cada tela. Quando estiver pronta, toque em “Apagar demonstração” no topo do painel (ou no seu perfil), cadastre seus serviços, sua equipe e suas clientes — nessa ordem fica mais fácil agendar."],
+    ["Agendamentos e Kanban","Na agenda você alterna entre Lista e Kanban. No Kanban, arraste os cartões entre Pendente, Confirmado, Concluído e Cancelado (no computador) ou troque o status no seletor do cartão (no celular). Só atendimentos Concluídos entram na receita, nas comissões e geram recibo."],
+    ["Como os números são calculados","Receita = soma dos atendimentos concluídos. Lucro = receita − despesas pagas − comissões da equipe. Ticket médio = receita ÷ atendimentos concluídos. Margem do serviço = (preço − custo) ÷ preço. Comissão = receita da profissional × percentual dela. Tudo se atualiza sozinho a cada lançamento."],
+    ["Recibos e WhatsApp","Todo atendimento concluído gera um recibo com os dados do seu salão (preencha em Ajustes). Você pode imprimir, salvar em PDF pela impressão ou enviar o resumo direto no WhatsApp da cliente."],
+    ["Estoque sem susto","Cadastre a quantidade mínima de cada produto. Quando a quantidade chega no mínimo, o produto fica marcado como Crítico no estoque, no painel e no menu — para você repor antes de faltar no meio de um atendimento."],
+    ["Onde ficam seus dados","Este sistema salva tudo no navegador do aparelho (armazenamento local), separado por conta. Não há servidor: ninguém além de você acessa. Por isso, use sempre o mesmo aparelho e navegador, e não limpe os dados do navegador sem antes fazer backup."],
+    ["Backup é sua segurança","Em Ajustes você baixa o backup completo em JSON, exporta clientes e agendamentos em CSV (planilha) e baixa o próprio sistema em um arquivo HTML único, que abre em qualquer aparelho mesmo sem internet. Faça backup pelo menos uma vez por semana e guarde o arquivo em lugar seguro (e-mail, nuvem ou pen drive)."],
+    ["Esqueci minha senha","Na tela de entrada, toque em “Esqueci minha senha”, informe seu e-mail e responda à pergunta secreta que você cadastrou. Por isso a resposta precisa ser algo que só você sabe — e que você lembra."],
+    ["Trocando de aparelho","Baixe o backup no aparelho antigo, abra o sistema no aparelho novo, crie sua conta com o mesmo e-mail e restaure o backup em Ajustes. Pronto: tudo volta como estava."]
+  ];
+  root.innerHTML='<div class="panel"><div class="panel-head"><div><h2>Guia rápido do BeautyStudio Pro</h2><div class="sub">Tudo o que você precisa para usar sem medo</div></div></div>'+
+  items.map(function(it){
+    return '<div class="help-item"><h3>'+esc(it[0])+"</h3><p>"+esc(it[1])+"</p></div>";
+  }).join("")+
+  '<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">'+
+  '<button class="btn btn-primary btn-auto" data-action="backup-json">'+icon("download","sm")+"Baixar backup agora</button>"+
+  '<button class="btn btn-ghost btn-auto" data-action="download-html">'+icon("download","sm")+"Baixar o sistema (HTML)</button></div></div>";
+  bindViewActions();
+}
+
+
+/* ================= MODAIS E FORMULÁRIOS ================= */
+function openModal(html,isDrawer){
+  $("#modalRoot").innerHTML=isDrawer
+    ?'<div class="drawer-back" data-back><div class="drawer">'+html+"</div></div>"
+    :'<div class="modal-back" data-back><div class="modal">'+html+"</div></div>";
+  $$("#modalRoot [data-close]").forEach(function(b){b.onclick=closeModal});
+  var back=$("#modalRoot [data-back]");
+  back.addEventListener("click",function(e){if(e.target===back)closeModal()});
+  bindEyes($("#modalRoot"));
+}
+function closeModal(){$("#modalRoot").innerHTML=""}
+function modalHead(title,sub){
+  return '<div class="modal-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<div class="sub">'+esc(sub)+"</div>":"")+'</div><div style="flex:1"></div><button class="icon-btn" data-close aria-label="Fechar">'+icon("x")+"</button></div>";
+}
+function confirmModal(title,text,btnLabel,onYes){
+  openModal('<div class="confirm-ic">'+icon("alert")+"</div><h2 class=\"serif\" style=\"font-size:1.5rem;margin-bottom:8px\">"+esc(title)+'</h2><p class="muted" style="font-weight:300;margin:0 0 22px">'+esc(text)+"</p>"+
+  '<div class="modal-actions"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn" id="confirmYes" style="background:var(--bad);color:#fff">'+esc(btnLabel)+"</button></div>");
+  $("#confirmYes").onclick=function(){closeModal();onYes()};
+}
+function field(id,label,value,opts){
+  opts=opts||{};
+  var req=opts.required?" required":"";
+  if(opts.type==="select"){
+    return '<div class="field'+(opts.full?" full":"")+'"><label for="'+id+'">'+label+'</label><select id="'+id+'"'+req+">"+
+    opts.options.map(function(o){
+      var v=typeof o==="object"?o.value:o,l=typeof o==="object"?o.label:o;
+      return '<option value="'+esc(v)+'"'+(String(v)===String(value)?" selected":"")+">"+esc(l)+"</option>";
+    }).join("")+"</select></div>";
+  }
+  if(opts.type==="textarea"){
+    return '<div class="field'+(opts.full?" full":"")+'"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" placeholder="'+esc(opts.placeholder||"")+'">'+esc(value||"")+"</textarea></div>";
+  }
+  return '<div class="field'+(opts.full?" full":"")+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(opts.type||"text")+'" value="'+esc(value==null?"":value)+'" placeholder="'+esc(opts.placeholder||"")+'"'+(opts.step?' step="'+opts.step+'"':"")+(opts.min!=null?' min="'+opts.min+'"':"")+req+"></div>";
+}
+function formModal(title,sub,fieldsHTML,submitLabel,onSubmit){
+  openModal(modalHead(title,sub)+'<form id="modalForm"><div class="form-grid">'+fieldsHTML+"</div>"+
+  '<div id="formMsg"></div><div class="modal-actions"><button type="button" class="btn btn-ghost" data-close>Cancelar</button>'+
+  '<button type="submit" class="btn btn-primary">'+esc(submitLabel)+"</button></div></form>");
+  $$("#modalRoot [data-close]").forEach(function(b){b.onclick=closeModal});
+  $("#modalForm").onsubmit=function(e){
+    e.preventDefault();
+    var err=onSubmit();
+    if(err)$("#formMsg").innerHTML='<div class="alert alert-error">'+icon("alert")+"<span>"+esc(err)+"</span></div>";
+  };
+}
+function val(id){var el=document.getElementById(id);return el?el.value.trim():""}
+
+function apptForm(existing){
+  var a=existing||{clientId:"",serviceId:"",teamId:"",date:todayStr(0),time:"10:00",value:"",status:"Pendente",payment:"Pix",notes:""};
+  if(!DB.services.length||!DB.team.length){
+    openModal(modalHead("Antes de agendar","Falta um passo")+
+    '<p class="muted" style="font-weight:300">Para criar um agendamento você precisa de pelo menos <b>um serviço</b> e <b>uma profissional</b> cadastrados.'+
+    (!DB.services.length?" Ainda não há serviços.":"")+(!DB.team.length?" Ainda não há profissionais na equipe.":"")+"</p>"+
+    '<div class="modal-actions"><button class="btn btn-ghost" data-close>Fechar</button>'+
+    (!DB.services.length?'<button class="btn btn-primary" id="goSvc">Cadastrar serviço</button>':'<button class="btn btn-primary" id="goTeam">Cadastrar profissional</button>')+"</div>");
+    var b=$("#goSvc")||$("#goTeam");
+    if(b)b.onclick=function(){closeModal();view=$("#goSvc")?"servicos":"equipe";renderApp()};
+    return;
+  }
+  var clientOpts=[{value:"__new",label:"+ Nova cliente (digitar nome)"}].concat(DB.clients.map(function(c){return{value:c.id,label:c.name}}));
+  var fields=
+    field("fClient","Cliente",a.clientId||(DB.clients[0]?DB.clients[0].id:"__new"),{type:"select",options:clientOpts,full:true})+
+    '<div class="field full hidden" id="newClientWrap"><label for="fClientName">Nome da nova cliente</label><input id="fClientName" placeholder="Nome completo"></div>'+
+    '<div class="field full hidden" id="newClientPhoneWrap"><label for="fClientPhone">WhatsApp da nova cliente (opcional)</label><input id="fClientPhone" type="tel" placeholder="(11) 98765-4321"></div>'+
+    field("fService","Serviço",a.serviceId||DB.services[0].id,{type:"select",options:DB.services.map(function(s){return{value:s.id,label:s.name+" · "+money(s.price)+" · "+s.duration+" min"}})})+
+    field("fTeam","Profissional",a.teamId||DB.team[0].id,{type:"select",options:DB.team.map(function(t){return{value:t.id,label:t.name}})})+
+    field("fDate","Data",a.date,{type:"date",required:true})+
+    field("fTime","Horário",a.time,{type:"time",required:true})+
+    field("fValue","Valor (R$)",a.value===""?"":String(a.value).replace(".",","),{placeholder:"0,00"})+
+    field("fStatus","Status",a.status,{type:"select",options:STATUS_LIST})+
+    field("fPayment","Forma de pagamento",a.payment,{type:"select",options:PAY_LIST,full:true})+
+    field("fNotes","Observações",a.notes,{type:"textarea",full:true,placeholder:"Preferências, alergias, detalhes..."});
+  formModal(existing?"Editar agendamento":"Novo agendamento","O valor vem do serviço, mas você pode ajustar",fields,existing?"Salvar alterações":"Agendar",function(){
+    var clientId=val("fClient");
+    if(clientId==="__new"){
+      var nm=val("fClientName");
+      if(nm.length<2)return "Informe o nome da nova cliente.";
+      var nc={id:uid(),name:nm,phone:val("fClientPhone"),email:"",birth:"",notes:""};
+      DB.clients.push(nc);clientId=nc.id;
+    }
+    var svc=serviceById(val("fService"));
+    var value=num(val("fValue"));
+    if(!val("fValue")&&svc)value=Number(svc.price)||0;
+    var data={clientId:clientId,serviceId:val("fService"),teamId:val("fTeam"),date:val("fDate"),time:val("fTime"),value:value,status:val("fStatus"),payment:val("fPayment"),notes:val("fNotes")};
+    if(!data.date||!data.time)return "Informe a data e o horário.";
+    if(existing){Object.assign(existing,data);toast("Agendamento atualizado!","check")}
+    else{data.id=uid();DB.appointments.push(data);toast("Agendamento criado!","calendar")}
+    saveDB();closeModal();renderApp();
+  });
+  var clientSel=$("#fClient"),svcSel=$("#fService"),valueInp=$("#fValue");
+  function syncNewClient(){
+    var isNew=clientSel.value==="__new";
+    $("#newClientWrap").classList.toggle("hidden",!isNew);
+    $("#newClientPhoneWrap").classList.toggle("hidden",!isNew);
+  }
+  clientSel.onchange=syncNewClient;syncNewClient();
+  if(!existing&&svcSel){
+    var s0=serviceById(svcSel.value);
+    if(s0)valueInp.value=String(s0.price).replace(".",",");
+  }
+  svcSel.onchange=function(){
+    var s=serviceById(svcSel.value);
+    if(s)valueInp.value=String(s.price).replace(".",",");
+  };
+}
+function clientForm(existing){
+  var c=existing||{name:"",phone:"",email:"",birth:"",notes:""};
+  formModal(existing?"Editar cliente":"Nova cliente","", 
+    field("fName","Nome completo",c.name,{full:true,required:true,placeholder:"Nome da cliente"})+
+    field("fPhone","WhatsApp",c.phone,{type:"tel",placeholder:"(11) 98765-4321"})+
+    field("fEmail","E-mail",c.email,{type:"email",placeholder:"cliente@email.com"})+
+    field("fBirth","Data de nascimento",c.birth,{type:"date"})+
+    field("fNotes","Observações",c.notes,{type:"textarea",full:true,placeholder:"Preferências, alergias, indicações..."}),
+    existing?"Salvar alterações":"Cadastrar cliente",function(){
+      if(val("fName").length<2)return "Informe o nome da cliente.";
+      var data={name:val("fName"),phone:val("fPhone"),email:val("fEmail"),birth:val("fBirth"),notes:val("fNotes")};
+      if(existing){Object.assign(existing,data);toast("Cliente atualizada!","check")}
+      else{data.id=uid();DB.clients.push(data);toast("Cliente cadastrada!","users")}
+      saveDB();closeModal();renderApp();
+    });
+}
+function clientHistory(id){
+  var c=clientById(id);if(!c)return;
+  var st=clienteStats(id);
+  var items=DB.appointments.filter(function(a){return a.clientId===id}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?1:-1});
+  openModal(modalHead(c.name,(c.phone||"")+(c.notes?" · "+c.notes:""))+
+  '<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">'+
+  kpi("Total gasto",money(st.total),"concluídos","wallet")+
+  kpi("Visitas",String(st.visits),"concluídas","check")+
+  kpi("Última visita",st.last?fmtDate(st.last):"—","","calendar")+"</div>"+
+  (items.length?'<div class="rows">'+items.map(function(a){
+    var s=serviceById(a.serviceId),t=teamById(a.teamId);
+    return '<div class="row-card" style="box-shadow:none"><div class="grow"><div class="title" style="font-size:1rem">'+esc(s?s.name:"Serviço")+" "+statusBadge(a.status)+'</div><div class="meta">'+fmtDate(a.date)+" às "+esc(a.time)+" com "+esc(t?t.name:"—")+"</div></div><b class=\"money\">"+money(a.value)+"</b></div>";
+  }).join("")+"</div>":'<p class="muted" style="font-weight:300">Nenhum agendamento para esta cliente ainda.</p>')+
+  '<div class="modal-actions" style="margin-top:18px"><button class="btn btn-ghost" data-close>Fechar</button>'+
+  '<button class="btn btn-primary" id="histNewAppt">'+icon("plus","sm")+"Agendar para ela</button></div>");
+  $$("#modalRoot [data-close]").forEach(function(b){b.onclick=closeModal});
+  $("#histNewAppt").onclick=function(){closeModal();apptForm(null);var sel=$("#fClient");if(sel){sel.value=id;sel.dispatchEvent(new Event("change"))}};
+}
+function serviceForm(existing){
+  var s=existing||{name:"",cat:"Cabelo",duration:60,price:"",cost:"",desc:""};
+  formModal(existing?"Editar serviço":"Novo serviço","A margem é calculada do preço menos o custo",
+    field("fName","Nome do serviço",s.name,{full:true,required:true,placeholder:"Ex.: Escova modelada"})+
+    field("fCat","Categoria",s.cat,{type:"select",options:SERVICE_CATS})+
+    field("fDuration","Duração (minutos)",s.duration,{type:"number",min:5})+
+    field("fPrice","Preço (R$)",s.price===""?"":String(s.price).replace(".",","),{placeholder:"0,00"})+
+    field("fCost","Custo de produtos (R$)",s.cost===""?"":String(s.cost).replace(".",","),{placeholder:"0,00"})+
+    field("fDesc","Descrição",s.desc,{type:"textarea",full:true,placeholder:"O que está incluso..."}),
+    existing?"Salvar alterações":"Cadastrar serviço",function(){
+      if(val("fName").length<2)return "Informe o nome do serviço.";
+      var data={name:val("fName"),cat:val("fCat"),duration:parseInt(val("fDuration"),10)||60,price:num(val("fPrice")),cost:num(val("fCost")),desc:val("fDesc")};
+      if(existing){Object.assign(existing,data);toast("Serviço atualizado!","check")}
+      else{data.id=uid();DB.services.push(data);toast("Serviço cadastrado!","scissors")}
+      saveDB();closeModal();renderApp();
+    });
+}
+function teamForm(existing){
+  var t=existing||{name:"",role:"",phone:"",email:"",commission:30};
+  formModal(existing?"Editar profissional":"Nova profissional","A comissão entra no cálculo do lucro",
+    field("fName","Nome",t.name,{full:true,required:true,placeholder:"Nome da profissional"})+
+    field("fRole","Cargo / especialidade",t.role,{placeholder:"Ex.: Cabeleireira"})+
+    field("fCommission","Comissão (%)",t.commission,{type:"number",min:0})+
+    field("fPhone","WhatsApp",t.phone,{type:"tel",placeholder:"(11) 98765-4321"})+
+    field("fEmail","E-mail",t.email,{type:"email",placeholder:"profissional@email.com"}),
+    existing?"Salvar alterações":"Cadastrar profissional",function(){
+      if(val("fName").length<2)return "Informe o nome da profissional.";
+      var data={name:val("fName"),role:val("fRole"),phone:val("fPhone"),email:val("fEmail"),commission:Math.min(100,Math.max(0,num(val("fCommission"))))};
+      if(existing){Object.assign(existing,data);toast("Profissional atualizada!","check")}
+      else{data.id=uid();DB.team.push(data);toast("Profissional cadastrada!","briefcase")}
+      saveDB();closeModal();renderApp();
+    });
+}
+function stockForm(existing){
+  var e=existing||{name:"",cat:"Cabelo",qty:1,unit:"un",min:1,cost:"",supplier:""};
+  formModal(existing?"Editar produto":"Novo produto","Alerta automático quando chegar no mínimo",
+    field("fName","Produto",e.name,{full:true,required:true,placeholder:"Nome do produto"})+
+    field("fCat","Categoria",e.cat,{type:"select",options:STOCK_CATS})+
+    field("fUnit","Unidade",e.unit,{type:"select",options:["un","cx","pct","ml","L","g","kg"]})+
+    field("fQty","Quantidade atual",e.qty,{type:"number",min:0})+
+    field("fMin","Quantidade mínima",e.min,{type:"number",min:0})+
+    field("fCost","Custo unitário (R$)",e.cost===""?"":String(e.cost).replace(".",","),{placeholder:"0,00"})+
+    field("fSupplier","Fornecedor",e.supplier,{placeholder:"Onde você compra"}),
+    existing?"Salvar alterações":"Cadastrar produto",function(){
+      if(val("fName").length<2)return "Informe o nome do produto.";
+      var data={name:val("fName"),cat:val("fCat"),unit:val("fUnit"),qty:num(val("fQty")),min:num(val("fMin")),cost:num(val("fCost")),supplier:val("fSupplier")};
+      if(existing){Object.assign(existing,data);toast("Produto atualizado!","check")}
+      else{data.id=uid();DB.stock.push(data);toast("Produto cadastrado!","package")}
+      saveDB();closeModal();renderApp();
+    });
+}
+function expenseForm(existing){
+  var e=existing||{desc:"",cat:"Produtos e insumos",value:"",date:todayStr(0),status:"Pendente",payment:"Pix"};
+  formModal(existing?"Editar despesa":"Nova despesa","Despesas pagas entram no lucro; pendentes ficam como a pagar",
+    field("fDesc","Descrição",e.desc,{full:true,required:true,placeholder:"Ex.: Aluguel do studio"})+
+    field("fCat","Categoria",e.cat,{type:"select",options:EXPENSE_CATS})+
+    field("fValue","Valor (R$)",e.value===""?"":String(e.value).replace(".",","),{placeholder:"0,00"})+
+    field("fDate","Data / vencimento",e.date,{type:"date",required:true})+
+    field("fStatus","Status",e.status,{type:"select",options:["Pendente","Paga"]})+
+    field("fPayment","Forma de pagamento",e.payment,{type:"select",options:PAY_LIST}),
+    existing?"Salvar alterações":"Lançar despesa",function(){
+      if(val("fDesc").length<2)return "Informe a descrição da despesa.";
+      if(!num(val("fValue")))return "Informe o valor da despesa.";
+      var data={desc:val("fDesc"),cat:val("fCat"),value:num(val("fValue")),date:val("fDate")||todayStr(0),status:val("fStatus"),payment:val("fPayment")};
+      if(existing){Object.assign(existing,data);toast("Despesa atualizada!","check")}
+      else{data.id=uid();DB.expenses.push(data);toast("Despesa lançada!","wallet")}
+      saveDB();closeModal();renderApp();
+    });
+}
+
+/* ================= AÇÕES ================= */
+function findById(list,id){return list.filter(function(x){return x.id===id})[0]||null}
+function handleAction(action,btn){
+  var id=btn?btn.getAttribute("data-id"):null;
+  switch(action){
+    case "logout":closeModal();logout();break;
+    case "go-agenda":view="agenda";renderApp();break;
+    case "go-estoque":view="estoque";renderApp();break;
+    case "go-agenda-pendentes":filters.agendaStatus="Pendente";view="agenda";renderApp();break;
+    case "new-appt":apptForm(null);break;
+    case "edit-appt":apptForm(findById(DB.appointments,id));break;
+    case "appt-status":setApptStatus(id,btn.getAttribute("data-status"));break;
+    case "del-appt":{
+      var a=findById(DB.appointments,id),c=a?clientById(a.clientId):null;
+      confirmModal("Excluir agendamento?","O horário de "+(c?c.name:"cliente")+" em "+(a?fmtDate(a.date):"")+" será apagado de vez. Se a cliente só desmarcou, prefira mudar o status para Cancelado.","Sim, excluir",function(){
+        DB.appointments=DB.appointments.filter(function(x){return x.id!==id});saveDB();renderApp();toast("Agendamento excluído.","trash");
+      });break}
+    case "new-client":clientForm(null);break;
+    case "edit-client":clientForm(findById(DB.clients,id));break;
+    case "client-history":clientHistory(id);break;
+    case "del-client":{
+      var cl=findById(DB.clients,id);
+      var n=DB.appointments.filter(function(x){return x.clientId===id}).length;
+      confirmModal("Excluir cliente?","A ficha de "+(cl?cl.name:"")+" será apagada"+(n?" e os "+n+" agendamento(s) dela ficarão sem cliente":"")+". Essa ação não tem volta.","Sim, excluir",function(){
+        DB.clients=DB.clients.filter(function(x){return x.id!==id});saveDB();renderApp();toast("Cliente excluída.","trash");
+      });break}
+    case "new-service":serviceForm(null);break;
+    case "edit-service":serviceForm(findById(DB.services,id));break;
+    case "del-service":{
+      var sv=findById(DB.services,id);
+      confirmModal("Excluir serviço?","O serviço “"+(sv?sv.name:"")+"” sairá da lista. Agendamentos antigos dele continuam no histórico.","Sim, excluir",function(){
+        DB.services=DB.services.filter(function(x){return x.id!==id});saveDB();renderApp();toast("Serviço excluído.","trash");
+      });break}
+    case "new-team":teamForm(null);break;
+    case "edit-team":teamForm(findById(DB.team,id));break;
+    case "del-team":{
+      var tm=findById(DB.team,id);
+      confirmModal("Excluir profissional?","“"+(tm?tm.name:"")+"” sairá da equipe. Os atendimentos antigos continuam no histórico, sem comissão.","Sim, excluir",function(){
+        DB.team=DB.team.filter(function(x){return x.id!==id});saveDB();renderApp();toast("Profissional excluída.","trash");
+      });break}
+    case "new-stock":stockForm(null);break;
+    case "edit-stock":stockForm(findById(DB.stock,id));break;
+    case "stock-plus":case "stock-minus":{
+      var st=findById(DB.stock,id);
+      if(st){st.qty=Math.max(0,(Number(st.qty)||0)+(action==="stock-plus"?1:-1));saveDB();renderApp()}
+      break}
+    case "del-stock":{
+      var sk=findById(DB.stock,id);
+      confirmModal("Excluir produto?","“"+(sk?sk.name:"")+"” sairá do estoque de vez.","Sim, excluir",function(){
+        DB.stock=DB.stock.filter(function(x){return x.id!==id});saveDB();renderApp();toast("Produto excluído.","trash");
+      });break}
+    case "new-expense":expenseForm(null);break;
+    case "edit-expense":expenseForm(findById(DB.expenses,id));break;
+    case "expense-pay":case "expense-unpay":{
+      var ex=findById(DB.expenses,id);
+      if(ex){ex.status=action==="expense-pay"?"Paga":"Pendente";saveDB();renderApp();toast(action==="expense-pay"?"Despesa marcada como paga. O lucro já atualizou.":"Despesa reaberta como pendente.","wallet")}
+      break}
+    case "del-expense":{
+      var ex2=findById(DB.expenses,id);
+      confirmModal("Excluir despesa?","“"+(ex2?ex2.desc:"")+"” ("+(ex2?money(ex2.value):"")+") será apagada e o lucro recalculado.","Sim, excluir",function(){
+        DB.expenses=DB.expenses.filter(function(x){return x.id!==id});saveDB();renderApp();toast("Despesa excluída.","trash");
+      });break}
+    case "receipt":openReceipt(id);break;
+    case "clear-demo":
+      confirmModal("Apagar a demonstração?","Todos os clientes, agendamentos, serviços, equipe, estoque e despesas de exemplo serão apagados para você começar com os dados reais do seu studio. Sua conta e seu tema continuam.","Sim, apagar demonstração",function(){
+        var theme=DB.settings.theme;
+        DB=emptyDB();DB.settings.theme=theme;applyTheme(theme);
+        saveDB();view="ajustes";renderApp();
+        toast("Demonstração apagada! Comece preenchendo os dados do salão.","sparkle");
+      });break;
+    case "wipe-data":
+      confirmModal("Apagar TODOS os dados?","Clientes, agendamentos, serviços, equipe, estoque e despesas desta conta serão apagados de vez. Se quiser guardar, baixe o backup antes.","Sim, apagar tudo",function(){
+        var theme=DB.settings.theme;
+        DB=emptyDB();DB.settings.theme=theme;applyTheme(theme);
+        saveDB();view="painel";renderApp();toast("Todos os dados foram apagados.","trash");
+      });break;
+    case "backup-json":
+      downloadFile("beautystudio-backup-"+todayStr(0)+".json",JSON.stringify(DB,null,2),"application/json");
+      toast("Backup baixado! Guarde o arquivo em lugar seguro.","download");break;
+    case "restore-json":{
+      var rf=$("#restoreFile");
+      if(rf)rf.click();else{view="ajustes";renderApp();setTimeout(function(){var r2=$("#restoreFile");if(r2)r2.click()},60)}
+      break}
+    case "csv-clientes":{
+      var rows=[["Nome","WhatsApp","E-mail","Nascimento","Visitas","Total gasto","Última visita"].map(csvCell).join(";")];
+      DB.clients.forEach(function(c){var s=clienteStats(c.id);
+        rows.push([c.name,c.phone,c.email,c.birth?fmtDate(c.birth):"",s.visits,String(s.total.toFixed(2)).replace(".",","),s.last?fmtDate(s.last):""].map(csvCell).join(";"))});
+      downloadFile("clientes.csv","\ufeff"+rows.join("\n"),"text/csv;charset=utf-8");
+      toast("Planilha de clientes baixada!","download");break}
+    case "csv-agenda":{
+      var rows2=[["Data","Horário","Cliente","Serviço","Profissional","Valor","Status","Pagamento"].map(csvCell).join(";")];
+      DB.appointments.slice().sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1}).forEach(function(a){
+        var c=clientById(a.clientId),s=serviceById(a.serviceId),t=teamById(a.teamId);
+        rows2.push([fmtDate(a.date),a.time,c?c.name:"",s?s.name:"",t?t.name:"",String((Number(a.value)||0).toFixed(2)).replace(".",","),a.status,a.payment].map(csvCell).join(";"))});
+      downloadFile("agendamentos.csv","\ufeff"+rows2.join("\n"),"text/csv;charset=utf-8");
+      toast("Planilha de agendamentos baixada!","download");break}
+    case "download-html":{
+      var clone=document.documentElement.cloneNode(true);
+      var appEl=clone.querySelector("#app");if(appEl)appEl.innerHTML="";
+      var modalEl=clone.querySelector("#modalRoot");if(modalEl)modalEl.innerHTML="";
+      var toastEl=clone.querySelector("#toastRoot");if(toastEl)toastEl.innerHTML="";
+      var printEl=clone.querySelector("#printArea");if(printEl)printEl.innerHTML="";
+      downloadFile("index.html","<!doctype html>\n"+clone.outerHTML,"text/html;charset=utf-8");
+      toast("Sistema baixado! Renomeie para index.html se quiser publicar.","download");break}
+  }
+}
+
+/* ================= INÍCIO ================= */
+(function init(){
+  var session=store.get("bsp_session");
+  if(session){
+    var u=users.filter(function(x){return norm(x.email)===session})[0];
+    if(u){currentUser=u;loadDB();view="painel";renderApp();return}
+  }
+  renderAuth();
+})();
+
+</script>
+</body>
+</html>
